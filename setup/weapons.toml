@@ -1,0 +1,1143 @@
+# SPDX-License-Identifier: Apache-2.0
+# Weapons, ammunition and attachments for the core. Copy this into your
+# fsx.toml, below setup/items.toml, and leave out what you have already. What
+# players see of them is in fsx_inventory/weapons.lua.
+#
+# They can be carried, stored and traded as they are. To draw them, you need a
+# weapon script: replace "# use =" with "use =" in this file, and my_weapons
+# with the name of that script, which must have a table [resources.<name>].
+#
+#   weapon.hash        the game's name for it
+#   weapon.ammo_item   the ammunition that loads it
+#   weapon.throwable   it is thrown
+
+# ---- Handguns ----
+
+[items.weapon_pistol]
+label = "Pistol"
+mass_g = 900
+stack_limit = 1
+unique = true
+weapon = { hash = "WEAPON_PISTOL", ammo_item = "ammo_pistol" }
+# use = { consume = 0, handler = "my_weapons" }
+
+[items.weapon_pistol_mk2]
+label = "Pistol Mk II"
+mass_g = 950
+stack_limit = 1
+unique = true
+weapon = { hash = "WEAPON_PISTOL_MK2", ammo_item = "ammo_pistol" }
+# use = { consume = 0, handler = "my_weapons" }
+
+[items.weapon_combatpistol]
+label = "Combat pistol"
+mass_g = 900
+stack_limit = 1
+unique = true
+weapon = { hash = "WEAPON_COMBATPISTOL", ammo_item = "ammo_pistol" }
+# use = { consume = 0, handler = "my_weapons" }
+
+[items.weapon_appistol]
+label = "AP pistol"
+mass_g = 1100
+stack_limit = 1
+unique = true
+weapon = { hash = "WEAPON_APPISTOL", ammo_item = "ammo_pistol" }
+# use = { consume = 0, handler = "my_weapons" }
+
+[items.weapon_pistol50]
+label = "Pistol .50"
+mass_g = 1900
+stack_limit = 1
+unique = true
+weapon = { hash = "WEAPON_PISTOL50", ammo_item = "ammo_50" }
+# use = { consume = 0, handler = "my_weapons" }
+
+[items.weapon_heavypistol]
+label = "Heavy pistol"
+mass_g = 1300
+stack_limit = 1
+unique = true
+weapon = { hash = "WEAPON_HEAVYPISTOL", ammo_item = "ammo_pistol" }
+# use = { consume = 0, handler = "my_weapons" }
+
+[items.weapon_snspistol]
+label = "SNS pistol"
+mass_g = 500
+stack_limit = 1
+unique = true
+weapon = { hash = "WEAPON_SNSPISTOL", ammo_item = "ammo_22" }
+# use = { consume = 0, handler = "my_weapons" }
+
+[items.weapon_snspistol_mk2]
+label = "SNS pistol Mk II"
+mass_g = 550
+stack_limit = 1
+unique = true
+weapon = { hash = "WEAPON_SNSPISTOL_MK2", ammo_item = "ammo_22" }
+# use = { consume = 0, handler = "my_weapons" }
+
+[items.weapon_vintagepistol]
+label = "Vintage pistol"
+mass_g = 900
+stack_limit = 1
+unique = true
+weapon = { hash = "WEAPON_VINTAGEPISTOL", ammo_item = "ammo_pistol" }
+# use = { consume = 0, handler = "my_weapons" }
+
+[items.weapon_ceramicpistol]
+label = "Ceramic pistol"
+mass_g = 600
+stack_limit = 1
+unique = true
+weapon = { hash = "WEAPON_CERAMICPISTOL", ammo_item = "ammo_pistol" }
+# use = { consume = 0, handler = "my_weapons" }
+
+[items.weapon_gadgetpistol]
+label = "Perico pistol"
+mass_g = 900
+stack_limit = 1
+unique = true
+weapon = { hash = "WEAPON_GADGETPISTOL", ammo_item = "ammo_pistol" }
+# use = { consume = 0, handler = "my_weapons" }
+
+[items.weapon_pistolxm3]
+label = "WM 29 pistol"
+mass_g = 900
+stack_limit = 1
+unique = true
+weapon = { hash = "WEAPON_PISTOLXM3", ammo_item = "ammo_pistol" }
+# use = { consume = 0, handler = "my_weapons" }
+
+[items.weapon_marksmanpistol]
+label = "Marksman pistol"
+mass_g = 1400
+stack_limit = 1
+unique = true
+weapon = { hash = "WEAPON_MARKSMANPISTOL", ammo_item = "ammo_22" }
+# use = { consume = 0, handler = "my_weapons" }
+
+[items.weapon_revolver]
+label = "Heavy revolver"
+mass_g = 1600
+stack_limit = 1
+unique = true
+weapon = { hash = "WEAPON_REVOLVER", ammo_item = "ammo_44" }
+# use = { consume = 0, handler = "my_weapons" }
+
+[items.weapon_revolver_mk2]
+label = "Heavy revolver Mk II"
+mass_g = 1700
+stack_limit = 1
+unique = true
+weapon = { hash = "WEAPON_REVOLVER_MK2", ammo_item = "ammo_44" }
+# use = { consume = 0, handler = "my_weapons" }
+
+[items.weapon_doubleaction]
+label = "Double action revolver"
+mass_g = 1100
+stack_limit = 1
+unique = true
+weapon = { hash = "WEAPON_DOUBLEACTION", ammo_item = "ammo_38" }
+# use = { consume = 0, handler = "my_weapons" }
+
+[items.weapon_navyrevolver]
+label = "Navy revolver"
+mass_g = 1300
+stack_limit = 1
+unique = true
+weapon = { hash = "WEAPON_NAVYREVOLVER", ammo_item = "ammo_38" }
+# use = { consume = 0, handler = "my_weapons" }
+
+[items.weapon_flaregun]
+label = "Flare gun"
+mass_g = 800
+stack_limit = 1
+unique = true
+weapon = { hash = "WEAPON_FLAREGUN", ammo_item = "ammo_flare" }
+# use = { consume = 0, handler = "my_weapons" }
+
+[items.weapon_stungun]
+label = "Stun gun"
+mass_g = 500
+stack_limit = 1
+unique = true
+weapon = { hash = "WEAPON_STUNGUN" }
+# use = { consume = 0, handler = "my_weapons" }
+
+# ---- Submachine guns ----
+
+[items.weapon_microsmg]
+label = "Micro SMG"
+mass_g = 1500
+stack_limit = 1
+unique = true
+weapon = { hash = "WEAPON_MICROSMG", ammo_item = "ammo_smg" }
+# use = { consume = 0, handler = "my_weapons" }
+
+[items.weapon_minismg]
+label = "Mini SMG"
+mass_g = 1400
+stack_limit = 1
+unique = true
+weapon = { hash = "WEAPON_MINISMG", ammo_item = "ammo_smg" }
+# use = { consume = 0, handler = "my_weapons" }
+
+[items.weapon_smg]
+label = "SMG"
+mass_g = 2700
+stack_limit = 1
+unique = true
+weapon = { hash = "WEAPON_SMG", ammo_item = "ammo_smg" }
+# use = { consume = 0, handler = "my_weapons" }
+
+[items.weapon_smg_mk2]
+label = "SMG Mk II"
+mass_g = 2800
+stack_limit = 1
+unique = true
+weapon = { hash = "WEAPON_SMG_MK2", ammo_item = "ammo_smg" }
+# use = { consume = 0, handler = "my_weapons" }
+
+[items.weapon_assaultsmg]
+label = "Assault SMG"
+mass_g = 2900
+stack_limit = 1
+unique = true
+weapon = { hash = "WEAPON_ASSAULTSMG", ammo_item = "ammo_smg" }
+# use = { consume = 0, handler = "my_weapons" }
+
+[items.weapon_combatpdw]
+label = "Combat PDW"
+mass_g = 2700
+stack_limit = 1
+unique = true
+weapon = { hash = "WEAPON_COMBATPDW", ammo_item = "ammo_smg" }
+# use = { consume = 0, handler = "my_weapons" }
+
+[items.weapon_machinepistol]
+label = "Machine pistol"
+mass_g = 1400
+stack_limit = 1
+unique = true
+weapon = { hash = "WEAPON_MACHINEPISTOL", ammo_item = "ammo_smg" }
+# use = { consume = 0, handler = "my_weapons" }
+
+[items.weapon_tecpistol]
+label = "Tactical SMG"
+mass_g = 1500
+stack_limit = 1
+unique = true
+weapon = { hash = "WEAPON_TECPISTOL", ammo_item = "ammo_smg" }
+# use = { consume = 0, handler = "my_weapons" }
+
+# ---- Rifles and machine guns ----
+
+[items.weapon_assaultrifle]
+label = "Assault rifle"
+mass_g = 3500
+stack_limit = 1
+unique = true
+weapon = { hash = "WEAPON_ASSAULTRIFLE", ammo_item = "ammo_rifle_heavy" }
+# use = { consume = 0, handler = "my_weapons" }
+
+[items.weapon_assaultrifle_mk2]
+label = "Assault rifle Mk II"
+mass_g = 3700
+stack_limit = 1
+unique = true
+weapon = { hash = "WEAPON_ASSAULTRIFLE_MK2", ammo_item = "ammo_rifle_heavy" }
+# use = { consume = 0, handler = "my_weapons" }
+
+[items.weapon_carbinerifle]
+label = "Carbine rifle"
+mass_g = 3200
+stack_limit = 1
+unique = true
+weapon = { hash = "WEAPON_CARBINERIFLE", ammo_item = "ammo_rifle" }
+# use = { consume = 0, handler = "my_weapons" }
+
+[items.weapon_carbinerifle_mk2]
+label = "Carbine rifle Mk II"
+mass_g = 3400
+stack_limit = 1
+unique = true
+weapon = { hash = "WEAPON_CARBINERIFLE_MK2", ammo_item = "ammo_rifle" }
+# use = { consume = 0, handler = "my_weapons" }
+
+[items.weapon_advancedrifle]
+label = "Advanced rifle"
+mass_g = 3300
+stack_limit = 1
+unique = true
+weapon = { hash = "WEAPON_ADVANCEDRIFLE", ammo_item = "ammo_rifle" }
+# use = { consume = 0, handler = "my_weapons" }
+
+[items.weapon_specialcarbine]
+label = "Special carbine"
+mass_g = 3400
+stack_limit = 1
+unique = true
+weapon = { hash = "WEAPON_SPECIALCARBINE", ammo_item = "ammo_rifle" }
+# use = { consume = 0, handler = "my_weapons" }
+
+[items.weapon_specialcarbine_mk2]
+label = "Special carbine Mk II"
+mass_g = 3500
+stack_limit = 1
+unique = true
+weapon = { hash = "WEAPON_SPECIALCARBINE_MK2", ammo_item = "ammo_rifle" }
+# use = { consume = 0, handler = "my_weapons" }
+
+[items.weapon_bullpuprifle]
+label = "Bullpup rifle"
+mass_g = 3300
+stack_limit = 1
+unique = true
+weapon = { hash = "WEAPON_BULLPUPRIFLE", ammo_item = "ammo_rifle" }
+# use = { consume = 0, handler = "my_weapons" }
+
+[items.weapon_bullpuprifle_mk2]
+label = "Bullpup rifle Mk II"
+mass_g = 3400
+stack_limit = 1
+unique = true
+weapon = { hash = "WEAPON_BULLPUPRIFLE_MK2", ammo_item = "ammo_rifle" }
+# use = { consume = 0, handler = "my_weapons" }
+
+[items.weapon_compactrifle]
+label = "Compact rifle"
+mass_g = 2600
+stack_limit = 1
+unique = true
+weapon = { hash = "WEAPON_COMPACTRIFLE", ammo_item = "ammo_rifle_heavy" }
+# use = { consume = 0, handler = "my_weapons" }
+
+[items.weapon_militaryrifle]
+label = "Military rifle"
+mass_g = 3600
+stack_limit = 1
+unique = true
+weapon = { hash = "WEAPON_MILITARYRIFLE", ammo_item = "ammo_rifle" }
+# use = { consume = 0, handler = "my_weapons" }
+
+[items.weapon_heavyrifle]
+label = "Heavy rifle"
+mass_g = 3900
+stack_limit = 1
+unique = true
+weapon = { hash = "WEAPON_HEAVYRIFLE", ammo_item = "ammo_rifle_heavy" }
+# use = { consume = 0, handler = "my_weapons" }
+
+[items.weapon_mg]
+label = "Machine gun"
+mass_g = 7500
+stack_limit = 1
+unique = true
+weapon = { hash = "WEAPON_MG", ammo_item = "ammo_rifle_heavy" }
+# use = { consume = 0, handler = "my_weapons" }
+
+[items.weapon_combatmg]
+label = "Combat MG"
+mass_g = 8000
+stack_limit = 1
+unique = true
+weapon = { hash = "WEAPON_COMBATMG", ammo_item = "ammo_rifle_heavy" }
+# use = { consume = 0, handler = "my_weapons" }
+
+[items.weapon_combatmg_mk2]
+label = "Combat MG Mk II"
+mass_g = 8300
+stack_limit = 1
+unique = true
+weapon = { hash = "WEAPON_COMBATMG_MK2", ammo_item = "ammo_rifle_heavy" }
+# use = { consume = 0, handler = "my_weapons" }
+
+[items.weapon_gusenberg]
+label = "Gusenberg sweeper"
+mass_g = 4800
+stack_limit = 1
+unique = true
+weapon = { hash = "WEAPON_GUSENBERG", ammo_item = "ammo_smg" }
+# use = { consume = 0, handler = "my_weapons" }
+
+# ---- Shotguns ----
+
+[items.weapon_pumpshotgun]
+label = "Pump shotgun"
+mass_g = 3300
+stack_limit = 1
+unique = true
+weapon = { hash = "WEAPON_PUMPSHOTGUN", ammo_item = "ammo_shotgun" }
+# use = { consume = 0, handler = "my_weapons" }
+
+[items.weapon_pumpshotgun_mk2]
+label = "Pump shotgun Mk II"
+mass_g = 3500
+stack_limit = 1
+unique = true
+weapon = { hash = "WEAPON_PUMPSHOTGUN_MK2", ammo_item = "ammo_shotgun" }
+# use = { consume = 0, handler = "my_weapons" }
+
+[items.weapon_sawnoffshotgun]
+label = "Sawed-off shotgun"
+mass_g = 2200
+stack_limit = 1
+unique = true
+weapon = { hash = "WEAPON_SAWNOFFSHOTGUN", ammo_item = "ammo_shotgun" }
+# use = { consume = 0, handler = "my_weapons" }
+
+[items.weapon_bullpupshotgun]
+label = "Bullpup shotgun"
+mass_g = 3400
+stack_limit = 1
+unique = true
+weapon = { hash = "WEAPON_BULLPUPSHOTGUN", ammo_item = "ammo_shotgun" }
+# use = { consume = 0, handler = "my_weapons" }
+
+[items.weapon_assaultshotgun]
+label = "Assault shotgun"
+mass_g = 4200
+stack_limit = 1
+unique = true
+weapon = { hash = "WEAPON_ASSAULTSHOTGUN", ammo_item = "ammo_shotgun" }
+# use = { consume = 0, handler = "my_weapons" }
+
+[items.weapon_heavyshotgun]
+label = "Heavy shotgun"
+mass_g = 3900
+stack_limit = 1
+unique = true
+weapon = { hash = "WEAPON_HEAVYSHOTGUN", ammo_item = "ammo_shotgun" }
+# use = { consume = 0, handler = "my_weapons" }
+
+[items.weapon_dbshotgun]
+label = "Double barrel shotgun"
+mass_g = 2700
+stack_limit = 1
+unique = true
+weapon = { hash = "WEAPON_DBSHOTGUN", ammo_item = "ammo_shotgun" }
+# use = { consume = 0, handler = "my_weapons" }
+
+[items.weapon_autoshotgun]
+label = "Sweeper shotgun"
+mass_g = 3800
+stack_limit = 1
+unique = true
+weapon = { hash = "WEAPON_AUTOSHOTGUN", ammo_item = "ammo_shotgun" }
+# use = { consume = 0, handler = "my_weapons" }
+
+[items.weapon_combatshotgun]
+label = "Combat shotgun"
+mass_g = 3700
+stack_limit = 1
+unique = true
+weapon = { hash = "WEAPON_COMBATSHOTGUN", ammo_item = "ammo_shotgun" }
+# use = { consume = 0, handler = "my_weapons" }
+
+# ---- Long range ----
+
+[items.weapon_sniperrifle]
+label = "Sniper rifle"
+mass_g = 6500
+stack_limit = 1
+unique = true
+weapon = { hash = "WEAPON_SNIPERRIFLE", ammo_item = "ammo_sniper" }
+# use = { consume = 0, handler = "my_weapons" }
+
+[items.weapon_heavysniper]
+label = "Heavy sniper"
+mass_g = 11000
+stack_limit = 1
+unique = true
+weapon = { hash = "WEAPON_HEAVYSNIPER", ammo_item = "ammo_heavysniper" }
+# use = { consume = 0, handler = "my_weapons" }
+
+[items.weapon_heavysniper_mk2]
+label = "Heavy sniper Mk II"
+mass_g = 11500
+stack_limit = 1
+unique = true
+weapon = { hash = "WEAPON_HEAVYSNIPER_MK2", ammo_item = "ammo_heavysniper" }
+# use = { consume = 0, handler = "my_weapons" }
+
+[items.weapon_marksmanrifle]
+label = "Marksman rifle"
+mass_g = 5000
+stack_limit = 1
+unique = true
+weapon = { hash = "WEAPON_MARKSMANRIFLE", ammo_item = "ammo_sniper" }
+# use = { consume = 0, handler = "my_weapons" }
+
+[items.weapon_marksmanrifle_mk2]
+label = "Marksman rifle Mk II"
+mass_g = 5200
+stack_limit = 1
+unique = true
+weapon = { hash = "WEAPON_MARKSMANRIFLE_MK2", ammo_item = "ammo_sniper" }
+# use = { consume = 0, handler = "my_weapons" }
+
+[items.weapon_precisionrifle]
+label = "Precision rifle"
+mass_g = 5500
+stack_limit = 1
+unique = true
+weapon = { hash = "WEAPON_PRECISIONRIFLE", ammo_item = "ammo_sniper" }
+# use = { consume = 0, handler = "my_weapons" }
+
+[items.weapon_musket]
+label = "Musket"
+mass_g = 4500
+stack_limit = 1
+unique = true
+weapon = { hash = "WEAPON_MUSKET", ammo_item = "ammo_musket" }
+# use = { consume = 0, handler = "my_weapons" }
+
+# ---- Heavy weapons ----
+
+[items.weapon_rpg]
+label = "RPG"
+mass_g = 7000
+stack_limit = 1
+unique = true
+weapon = { hash = "WEAPON_RPG", ammo_item = "ammo_rocket" }
+# use = { consume = 0, handler = "my_weapons" }
+
+[items.weapon_hominglauncher]
+label = "Homing launcher"
+mass_g = 9000
+stack_limit = 1
+unique = true
+weapon = { hash = "WEAPON_HOMINGLAUNCHER", ammo_item = "ammo_rocket" }
+# use = { consume = 0, handler = "my_weapons" }
+
+[items.weapon_grenadelauncher]
+label = "Grenade launcher"
+mass_g = 5500
+stack_limit = 1
+unique = true
+weapon = { hash = "WEAPON_GRENADELAUNCHER", ammo_item = "ammo_grenade" }
+# use = { consume = 0, handler = "my_weapons" }
+
+[items.weapon_grenadelauncher_smoke]
+label = "Smoke launcher"
+mass_g = 5500
+stack_limit = 1
+unique = true
+weapon = { hash = "WEAPON_GRENADELAUNCHER_SMOKE", ammo_item = "ammo_grenade" }
+# use = { consume = 0, handler = "my_weapons" }
+
+[items.weapon_compactlauncher]
+label = "Compact launcher"
+mass_g = 2700
+stack_limit = 1
+unique = true
+weapon = { hash = "WEAPON_COMPACTLAUNCHER", ammo_item = "ammo_grenade" }
+# use = { consume = 0, handler = "my_weapons" }
+
+[items.weapon_minigun]
+label = "Minigun"
+mass_g = 18000
+stack_limit = 1
+unique = true
+weapon = { hash = "WEAPON_MINIGUN", ammo_item = "ammo_rifle_heavy" }
+# use = { consume = 0, handler = "my_weapons" }
+
+[items.weapon_firework]
+label = "Firework launcher"
+mass_g = 5000
+stack_limit = 1
+unique = true
+weapon = { hash = "WEAPON_FIREWORK", ammo_item = "ammo_firework" }
+# use = { consume = 0, handler = "my_weapons" }
+
+[items.weapon_railgun]
+label = "Railgun"
+mass_g = 7500
+stack_limit = 1
+unique = true
+weapon = { hash = "WEAPON_RAILGUN", ammo_item = "ammo_railgun" }
+# use = { consume = 0, handler = "my_weapons" }
+
+[items.weapon_railgunxm3]
+label = "Coil railgun"
+mass_g = 7500
+stack_limit = 1
+unique = true
+weapon = { hash = "WEAPON_RAILGUNXM3", ammo_item = "ammo_railgun" }
+# use = { consume = 0, handler = "my_weapons" }
+
+[items.weapon_emplauncher]
+label = "EMP launcher"
+mass_g = 5000
+stack_limit = 1
+unique = true
+weapon = { hash = "WEAPON_EMPLAUNCHER", ammo_item = "ammo_emp" }
+# use = { consume = 0, handler = "my_weapons" }
+
+[items.weapon_raypistol]
+label = "Up-n-atomizer"
+mass_g = 1200
+stack_limit = 1
+unique = true
+weapon = { hash = "WEAPON_RAYPISTOL", ammo_item = "ammo_laser" }
+# use = { consume = 0, handler = "my_weapons" }
+
+[items.weapon_raycarbine]
+label = "Unholy hellbringer"
+mass_g = 3500
+stack_limit = 1
+unique = true
+weapon = { hash = "WEAPON_RAYCARBINE", ammo_item = "ammo_laser" }
+# use = { consume = 0, handler = "my_weapons" }
+
+[items.weapon_rayminigun]
+label = "Widowmaker"
+mass_g = 12000
+stack_limit = 1
+unique = true
+weapon = { hash = "WEAPON_RAYMINIGUN", ammo_item = "ammo_laser" }
+# use = { consume = 0, handler = "my_weapons" }
+
+# ---- Thrown ----
+
+[items.weapon_grenade]
+label = "Grenade"
+mass_g = 400
+stack_limit = 5
+weapon = { hash = "WEAPON_GRENADE", throwable = true }
+# use = { consume = 0, handler = "my_weapons" }
+
+[items.weapon_bzgas]
+label = "BZ gas"
+mass_g = 500
+stack_limit = 5
+weapon = { hash = "WEAPON_BZGAS", throwable = true }
+# use = { consume = 0, handler = "my_weapons" }
+
+[items.weapon_smokegrenade]
+label = "Tear gas"
+mass_g = 500
+stack_limit = 5
+weapon = { hash = "WEAPON_SMOKEGRENADE", throwable = true }
+# use = { consume = 0, handler = "my_weapons" }
+
+[items.weapon_molotov]
+label = "Molotov"
+mass_g = 700
+stack_limit = 5
+weapon = { hash = "WEAPON_MOLOTOV", throwable = true }
+# use = { consume = 0, handler = "my_weapons" }
+
+[items.weapon_stickybomb]
+label = "Sticky bomb"
+mass_g = 800
+stack_limit = 5
+weapon = { hash = "WEAPON_STICKYBOMB", throwable = true }
+# use = { consume = 0, handler = "my_weapons" }
+
+[items.weapon_proxmine]
+label = "Proximity mine"
+mass_g = 900
+stack_limit = 5
+weapon = { hash = "WEAPON_PROXMINE", throwable = true }
+# use = { consume = 0, handler = "my_weapons" }
+
+[items.weapon_pipebomb]
+label = "Pipe bomb"
+mass_g = 700
+stack_limit = 5
+weapon = { hash = "WEAPON_PIPEBOMB", throwable = true }
+# use = { consume = 0, handler = "my_weapons" }
+
+[items.weapon_flare]
+label = "Flare"
+mass_g = 200
+stack_limit = 5
+weapon = { hash = "WEAPON_FLARE", throwable = true }
+# use = { consume = 0, handler = "my_weapons" }
+
+[items.weapon_acidpackage]
+label = "Newspaper"
+mass_g = 300
+stack_limit = 5
+weapon = { hash = "WEAPON_ACIDPACKAGE", throwable = true }
+# use = { consume = 0, handler = "my_weapons" }
+
+[items.weapon_snowball]
+label = "Snowball"
+mass_g = 100
+stack_limit = 5
+weapon = { hash = "WEAPON_SNOWBALL", throwable = true }
+# use = { consume = 0, handler = "my_weapons" }
+
+[items.weapon_ball]
+label = "Baseball"
+mass_g = 150
+stack_limit = 5
+weapon = { hash = "WEAPON_BALL", throwable = true }
+# use = { consume = 0, handler = "my_weapons" }
+
+[items.weapon_gasgrenade]
+label = "X gas"
+mass_g = 500
+stack_limit = 5
+# use = { consume = 0, handler = "my_weapons" }
+
+# ---- Close up ----
+
+[items.weapon_knife]
+label = "Knife"
+mass_g = 300
+stack_limit = 1
+unique = true
+weapon = { hash = "WEAPON_KNIFE" }
+# use = { consume = 0, handler = "my_weapons" }
+
+[items.weapon_switchblade]
+label = "Switchblade"
+mass_g = 200
+stack_limit = 1
+unique = true
+weapon = { hash = "WEAPON_SWITCHBLADE" }
+# use = { consume = 0, handler = "my_weapons" }
+
+[items.weapon_dagger]
+label = "Antique dagger"
+mass_g = 400
+stack_limit = 1
+unique = true
+weapon = { hash = "WEAPON_DAGGER" }
+# use = { consume = 0, handler = "my_weapons" }
+
+[items.weapon_machete]
+label = "Machete"
+mass_g = 700
+stack_limit = 1
+unique = true
+weapon = { hash = "WEAPON_MACHETE" }
+# use = { consume = 0, handler = "my_weapons" }
+
+[items.weapon_hatchet]
+label = "Hatchet"
+mass_g = 900
+stack_limit = 1
+unique = true
+weapon = { hash = "WEAPON_HATCHET" }
+# use = { consume = 0, handler = "my_weapons" }
+
+[items.weapon_battleaxe]
+label = "Battle axe"
+mass_g = 2000
+stack_limit = 1
+unique = true
+weapon = { hash = "WEAPON_BATTLEAXE" }
+# use = { consume = 0, handler = "my_weapons" }
+
+[items.weapon_stone_hatchet]
+label = "Stone hatchet"
+mass_g = 1200
+stack_limit = 1
+unique = true
+weapon = { hash = "WEAPON_STONE_HATCHET" }
+# use = { consume = 0, handler = "my_weapons" }
+
+[items.weapon_bat]
+label = "Baseball bat"
+mass_g = 900
+stack_limit = 1
+unique = true
+weapon = { hash = "WEAPON_BAT" }
+# use = { consume = 0, handler = "my_weapons" }
+
+[items.weapon_crowbar]
+label = "Crowbar"
+mass_g = 1800
+stack_limit = 1
+unique = true
+weapon = { hash = "WEAPON_CROWBAR" }
+# use = { consume = 0, handler = "my_weapons" }
+
+[items.weapon_hammer]
+label = "Hammer"
+mass_g = 800
+stack_limit = 1
+unique = true
+weapon = { hash = "WEAPON_HAMMER" }
+# use = { consume = 0, handler = "my_weapons" }
+
+[items.weapon_wrench]
+label = "Pipe wrench"
+mass_g = 1500
+stack_limit = 1
+unique = true
+weapon = { hash = "WEAPON_WRENCH" }
+# use = { consume = 0, handler = "my_weapons" }
+
+[items.weapon_golfclub]
+label = "Golf club"
+mass_g = 500
+stack_limit = 1
+unique = true
+weapon = { hash = "WEAPON_GOLFCLUB" }
+# use = { consume = 0, handler = "my_weapons" }
+
+[items.weapon_poolcue]
+label = "Pool cue"
+mass_g = 500
+stack_limit = 1
+unique = true
+weapon = { hash = "WEAPON_POOLCUE" }
+# use = { consume = 0, handler = "my_weapons" }
+
+[items.weapon_nightstick]
+label = "Nightstick"
+mass_g = 600
+stack_limit = 1
+unique = true
+weapon = { hash = "WEAPON_NIGHTSTICK" }
+# use = { consume = 0, handler = "my_weapons" }
+
+[items.weapon_knuckle]
+label = "Brass knuckles"
+mass_g = 250
+stack_limit = 1
+unique = true
+weapon = { hash = "WEAPON_KNUCKLE" }
+# use = { consume = 0, handler = "my_weapons" }
+
+[items.weapon_bottle]
+label = "Broken bottle"
+mass_g = 300
+stack_limit = 1
+unique = true
+weapon = { hash = "WEAPON_BOTTLE" }
+# use = { consume = 0, handler = "my_weapons" }
+
+[items.weapon_candycane]
+label = "Candy cane"
+mass_g = 400
+stack_limit = 1
+unique = true
+weapon = { hash = "WEAPON_CANDYCANE" }
+# use = { consume = 0, handler = "my_weapons" }
+
+[items.weapon_flashlight]
+label = "Flashlight"
+mass_g = 400
+stack_limit = 1
+unique = true
+weapon = { hash = "WEAPON_FLASHLIGHT" }
+# use = { consume = 0, handler = "my_weapons" }
+
+# ---- Everyday equipment ----
+
+[items.weapon_fireextinguisher]
+label = "Fire extinguisher"
+mass_g = 5000
+stack_limit = 1
+unique = true
+weapon = { hash = "WEAPON_FIREEXTINGUISHER" }
+# use = { consume = 0, handler = "my_weapons" }
+
+[items.weapon_hazardcan]
+label = "Hazardous jerrycan"
+mass_g = 5000
+stack_limit = 1
+unique = true
+weapon = { hash = "WEAPON_HAZARDCAN" }
+# use = { consume = 0, handler = "my_weapons" }
+
+[items.weapon_fertilizercan]
+label = "Fertilizer can"
+mass_g = 5000
+stack_limit = 1
+unique = true
+weapon = { hash = "WEAPON_FERTILIZERCAN" }
+# use = { consume = 0, handler = "my_weapons" }
+
+[items.weapon_metaldetector]
+label = "Metal detector"
+mass_g = 2500
+stack_limit = 1
+unique = true
+weapon = { hash = "WEAPON_METALDETECTOR" }
+# use = { consume = 0, handler = "my_weapons" }
+
+[items.weapon_digiscanner]
+label = "Digiscanner"
+mass_g = 900
+stack_limit = 1
+unique = true
+weapon = { hash = "WEAPON_DIGISCANNER" }
+# use = { consume = 0, handler = "my_weapons" }
+
+[items.weapon_garbagebag]
+label = "Bag of garbage"
+mass_g = 2000
+stack_limit = 1
+unique = true
+weapon = { hash = "WEAPON_GARBAGEBAG" }
+# use = { consume = 0, handler = "my_weapons" }
+
+# ---- Ammunition ----
+
+[items.ammo_pistol]
+label = "Pistol rounds"
+mass_g = 8
+stack_limit = 100
+# use = { consume = 0, handler = "my_weapons" }
+
+[items.ammo_smg]
+label = "SMG rounds"
+mass_g = 8
+stack_limit = 100
+# use = { consume = 0, handler = "my_weapons" }
+
+[items.ammo_rifle]
+label = "Rifle rounds"
+mass_g = 12
+stack_limit = 100
+# use = { consume = 0, handler = "my_weapons" }
+
+[items.ammo_rifle_heavy]
+label = "Heavy rifle rounds"
+mass_g = 16
+stack_limit = 100
+# use = { consume = 0, handler = "my_weapons" }
+
+[items.ammo_shotgun]
+label = "Shotgun shells"
+mass_g = 35
+stack_limit = 50
+# use = { consume = 0, handler = "my_weapons" }
+
+[items.ammo_beanbag]
+label = "Beanbag shells"
+mass_g = 35
+stack_limit = 50
+# use = { consume = 0, handler = "my_weapons" }
+
+[items.ammo_sniper]
+label = "Sniper rounds"
+mass_g = 25
+stack_limit = 50
+# use = { consume = 0, handler = "my_weapons" }
+
+[items.ammo_heavysniper]
+label = "Heavy sniper rounds"
+mass_g = 110
+stack_limit = 20
+# use = { consume = 0, handler = "my_weapons" }
+
+[items.ammo_22]
+label = ".22 rounds"
+mass_g = 4
+stack_limit = 100
+# use = { consume = 0, handler = "my_weapons" }
+
+[items.ammo_38]
+label = ".38 rounds"
+mass_g = 10
+stack_limit = 100
+# use = { consume = 0, handler = "my_weapons" }
+
+[items.ammo_44]
+label = ".44 rounds"
+mass_g = 15
+stack_limit = 100
+# use = { consume = 0, handler = "my_weapons" }
+
+[items.ammo_50]
+label = ".50 rounds"
+mass_g = 20
+stack_limit = 100
+# use = { consume = 0, handler = "my_weapons" }
+
+[items.ammo_musket]
+label = "Musket balls"
+mass_g = 15
+stack_limit = 50
+# use = { consume = 0, handler = "my_weapons" }
+
+[items.ammo_flare]
+label = "Flare cartridges"
+mass_g = 50
+stack_limit = 20
+# use = { consume = 0, handler = "my_weapons" }
+
+[items.ammo_grenade]
+label = "Launcher grenades"
+mass_g = 250
+stack_limit = 10
+# use = { consume = 0, handler = "my_weapons" }
+
+[items.ammo_rocket]
+label = "Rockets"
+mass_g = 2500
+stack_limit = 2
+# use = { consume = 0, handler = "my_weapons" }
+
+[items.ammo_firework]
+label = "Firework rockets"
+mass_g = 800
+stack_limit = 5
+# use = { consume = 0, handler = "my_weapons" }
+
+[items.ammo_railgun]
+label = "Railgun charges"
+mass_g = 300
+stack_limit = 10
+# use = { consume = 0, handler = "my_weapons" }
+
+[items.ammo_emp]
+label = "EMP charges"
+mass_g = 400
+stack_limit = 10
+# use = { consume = 0, handler = "my_weapons" }
+
+[items.ammo_laser]
+label = "Energy cells"
+mass_g = 200
+stack_limit = 20
+# use = { consume = 0, handler = "my_weapons" }
+
+# ---- Attachments ----
+
+[items.att_suppressor]
+label = "Suppressor"
+mass_g = 250
+stack_limit = 1
+# use = { consume = 0, handler = "my_weapons" }
+
+[items.att_flashlight]
+label = "Weapon light"
+mass_g = 120
+stack_limit = 1
+# use = { consume = 0, handler = "my_weapons" }
+
+[items.att_grip]
+label = "Grip"
+mass_g = 150
+stack_limit = 1
+# use = { consume = 0, handler = "my_weapons" }
+
+[items.att_barrel]
+label = "Heavy barrel"
+mass_g = 500
+stack_limit = 1
+# use = { consume = 0, handler = "my_weapons" }
+
+[items.att_clip]
+label = "Extended magazine"
+mass_g = 250
+stack_limit = 1
+# use = { consume = 0, handler = "my_weapons" }
+
+[items.att_magazine_extended_curved]
+label = "Extended curved magazine"
+mass_g = 300
+stack_limit = 1
+# use = { consume = 0, handler = "my_weapons" }
+
+[items.att_magazine_drum]
+label = "Drum magazine"
+mass_g = 600
+stack_limit = 1
+# use = { consume = 0, handler = "my_weapons" }
+
+[items.att_scope_small]
+label = "Small scope"
+mass_g = 150
+stack_limit = 1
+# use = { consume = 0, handler = "my_weapons" }
+
+[items.att_scope]
+label = "Medium scope"
+mass_g = 250
+stack_limit = 1
+# use = { consume = 0, handler = "my_weapons" }
+
+[items.att_scope_large]
+label = "Large scope"
+mass_g = 400
+stack_limit = 1
+# use = { consume = 0, handler = "my_weapons" }
+
+[items.att_scope_advanced]
+label = "Advanced scope"
+mass_g = 500
+stack_limit = 1
+# use = { consume = 0, handler = "my_weapons" }
+
+[items.att_scope_holographic]
+label = "Holographic sight"
+mass_g = 200
+stack_limit = 1
+# use = { consume = 0, handler = "my_weapons" }
+
+[items.att_scope_night_vision]
+label = "Night vision scope"
+mass_g = 600
+stack_limit = 1
+# use = { consume = 0, handler = "my_weapons" }
+
+[items.att_scope_thermal]
+label = "Thermal scope"
+mass_g = 700
+stack_limit = 1
+# use = { consume = 0, handler = "my_weapons" }
+
+[items.att_muzzle_flat]
+label = "Flat muzzle brake"
+mass_g = 150
+stack_limit = 1
+# use = { consume = 0, handler = "my_weapons" }
+
+[items.att_muzzle_tactical]
+label = "Tactical muzzle brake"
+mass_g = 150
+stack_limit = 1
+# use = { consume = 0, handler = "my_weapons" }
+
+[items.att_muzzle_fat]
+label = "Fat-end muzzle brake"
+mass_g = 180
+stack_limit = 1
+# use = { consume = 0, handler = "my_weapons" }
+
+[items.att_muzzle_precision]
+label = "Precision muzzle brake"
+mass_g = 150
+stack_limit = 1
+# use = { consume = 0, handler = "my_weapons" }
+
+[items.att_muzzle_heavy]
+label = "Heavy duty muzzle brake"
+mass_g = 250
+stack_limit = 1
+# use = { consume = 0, handler = "my_weapons" }
+
+[items.att_muzzle_slanted]
+label = "Slanted muzzle brake"
+mass_g = 150
+stack_limit = 1
+# use = { consume = 0, handler = "my_weapons" }
+
+[items.att_muzzle_split]
+label = "Split-end muzzle brake"
+mass_g = 150
+stack_limit = 1
+# use = { consume = 0, handler = "my_weapons" }
+
+[items.att_muzzle_squared]
+label = "Squared muzzle brake"
+mass_g = 150
+stack_limit = 1
+# use = { consume = 0, handler = "my_weapons" }
+
+[items.att_muzzle_bell]
+label = "Bell-end muzzle brake"
+mass_g = 200
+stack_limit = 1
+# use = { consume = 0, handler = "my_weapons" }

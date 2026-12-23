@@ -1,0 +1,350 @@
+/* SPDX-License-Identifier: Apache-2.0 */
+/* The screen: two boards facing the player with a slim column between them
+   and the search over them. ui/look.js sets the custom properties from the
+   settings. Everything here is in em: --em, the deck's font size, scales the
+   whole screen until it fits. Only transform and opacity animate. */
+
+:root {
+  --em: 1rem;
+  --tile: 7.1875em;
+  --gap: 0.5em;
+  --rows: 5;
+  --text: 1;
+  --sheet: 0.74;
+  --corner: 0.625em;
+  --tilt: 7deg;
+  --lean: 2deg;
+  --shade: 0.45;
+  --picture: 70%;
+  --quick: 160ms;
+}
+
+.screen {
+  position: fixed;
+  inset: 0;
+  will-change: opacity;
+}
+
+.shade {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(110% 90% at 50% 48%, rgb(6 7 10 / 0.55), rgb(6 7 10));
+  opacity: var(--shade);
+}
+
+/* ------------------------------------------------------------ layouts */
+
+.deck {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  grid-template-columns: max-content max-content max-content;
+  grid-template-rows: max-content max-content max-content;
+  grid-template-areas: "bar bar bar" "bag mid other" "say say say";
+  place-content: center;
+  gap: 0.75em 1.5em;
+  font-size: var(--em);
+  perspective: 90em;
+  will-change: transform;
+}
+
+/* The drawer is open: the boards make room for it. */
+.has-drawer .deck { right: 23rem; }
+
+.toolbar { grid-area: bar; }
+#bag { grid-area: bag; }
+.controls { grid-area: mid; }
+#other { grid-area: other; }
+.status { grid-area: say; }
+
+.deck[data-layout="edges"] {
+  grid-template-columns: max-content 1fr max-content;
+  justify-content: stretch;
+  padding: 0 4em;
+}
+
+.deck[data-layout="edges"] .controls { justify-self: center; }
+
+.deck[data-layout="side"] {
+  justify-content: end;
+  padding-right: 4.5em;
+}
+
+/* ------------------------------------------------------------ boards */
+
+.board {
+  display: flex;
+  flex-direction: column;
+  padding: 1em;
+  border-radius: calc(var(--corner) + 0.5em);
+  background: linear-gradient(180deg, rgb(24 26 33 / var(--sheet)), rgb(12 13 17 / var(--sheet)) 60%);
+  box-shadow: inset 0 0.0625em 0 rgb(255 255 255 / calc(0.1 * var(--sheet))), 0 2em 4em -1.5em rgb(0 0 0 / calc(0.8 * var(--sheet)));
+}
+
+#bag { transform: rotateY(var(--tilt)) rotateX(var(--lean)); transform-origin: 100% 50%; }
+#other { transform: rotateY(calc(-1 * var(--tilt))) rotateX(var(--lean)); transform-origin: 0 50%; }
+.deck[data-layout="side"] #bag { transform: rotateY(calc(-1 * var(--tilt))) rotateX(var(--lean)); }
+
+.head {
+  display: flex;
+  align-items: center;
+  gap: 0.5em;
+  min-height: 2em;
+}
+
+.title {
+  flex: 1;
+  min-width: 0;
+  margin: 0;
+  overflow: hidden;
+  font-family: var(--fsx-font-display);
+  font-size: calc(1.125em * var(--text));
+  font-weight: 600;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.slots,
+.load-text {
+  color: var(--fsx-color-text-muted);
+  font-family: var(--fsx-font-display);
+  font-size: calc(0.8125em * var(--text));
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+/* The weight: a line across the board that fills up. */
+.load {
+  display: flex;
+  align-items: center;
+  gap: 0.75em;
+  height: 1.375em;
+  margin-bottom: 0.375em;
+}
+
+.load-line {
+  position: relative;
+  flex: 1;
+  height: 0.1875em;
+  overflow: hidden;
+  border-radius: 1em;
+  background: rgb(255 255 255 / 0.12);
+}
+
+.load-line i {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: var(--fsx-color-text);
+  transform: scaleX(0);
+  transform-origin: 0 50%;
+  transition: transform var(--quick) var(--fsx-ease-out);
+}
+
+.load[data-look="high"] i { background: #e8a33d; }
+.load[data-look="full"] i { background: var(--fsx-color-accent-text); }
+
+.note {
+  margin: 0 0 0.375em;
+  height: 1.375em;
+  overflow: hidden;
+  color: var(--fsx-color-text-muted);
+  font-size: calc(0.8125em * var(--text));
+  line-height: 1.6;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+/* The room around the slots is for a lifted tile: a scrolling box cuts off
+   what leaves it. */
+.grid {
+  --cols: 5;
+  --shown: var(--rows);
+  --room: 0.375em;
+  display: grid;
+  grid-template-columns: repeat(var(--cols), var(--tile));
+  grid-auto-rows: var(--tile);
+  align-content: start;
+  gap: var(--gap);
+  height: calc(var(--shown) * (var(--tile) + var(--gap)) - var(--gap) + 2 * var(--room));
+  margin: 0 calc(-1 * var(--room)) calc(-1 * var(--room));
+  padding: var(--room);
+  overflow: hidden auto;
+  touch-action: none;
+}
+
+.grid:focus-visible { box-shadow: none; }
+
+.grid.has-more {
+  -webkit-mask-image: linear-gradient(#000 calc(100% - 3em), rgb(0 0 0 / 0.2));
+  mask-image: linear-gradient(#000 calc(100% - 3em), rgb(0 0 0 / 0.2));
+}
+
+/* ------------------------------------------------------------ search */
+
+.toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1em;
+  min-height: 2.25em;
+}
+
+.toolbar:empty { display: none; }
+
+.search {
+  display: flex;
+  align-items: center;
+  gap: 0.5em;
+  width: 15em;
+  padding: 0 0.875em;
+  border-radius: 2em;
+  background: rgb(12 13 17 / 0.72);
+  box-shadow: inset 0 0 0 0.0625em rgb(255 255 255 / 0.1);
+  color: var(--fsx-color-text-muted);
+}
+
+.search:focus-within { box-shadow: inset 0 0 0 0.0625em var(--fsx-color-accent-edge); color: var(--fsx-color-text); }
+
+.search input {
+  flex: 1;
+  min-width: 0;
+  min-height: 2.5em;
+  padding: 0;
+  border: 0;
+  background: none;
+  box-shadow: none;
+  font-size: calc(0.875em * var(--text));
+}
+
+.search input:focus-visible { box-shadow: none; }
+
+.chips { display: flex; gap: 0.25em; }
+.chips:empty { display: none; }
+
+.chip {
+  padding: 0.375em 0.875em;
+  border: 0;
+  border-radius: 2em;
+  background: none;
+  color: var(--fsx-color-text-muted);
+  font-size: calc(0.875em * var(--text));
+  text-shadow: 0 0.0625em 0.25em rgb(0 0 0 / 0.8);
+  cursor: pointer;
+}
+
+.chip:hover { color: var(--fsx-color-text); }
+.chip[aria-pressed="true"] { background: rgb(245 245 246 / 0.92); color: #0c0d11; text-shadow: none; }
+
+/* ------------------------------------------------------------ buttons */
+
+.line-icon {
+  flex: none;
+  width: 1.125em;
+  height: 1.125em;
+  fill: none;
+  stroke: currentcolor;
+  stroke-width: 1.75;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.tool {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.375em;
+  min-width: 2em;
+  min-height: 2em;
+  padding: 0 0.5em;
+  border: 0;
+  border-radius: calc(0.7 * var(--corner));
+  background: none;
+  color: var(--fsx-color-text-muted);
+  font-size: calc(0.8125em * var(--text));
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.tool:hover { background: rgb(255 255 255 / 0.1); color: var(--fsx-color-text); }
+.tool:active { transform: scale(0.95); }
+.tool:disabled { opacity: 0.35; pointer-events: none; }
+
+.controls {
+  align-self: center;
+  display: grid;
+  gap: 0.625em;
+  width: 8.5em;
+}
+
+.picked-name {
+  overflow: hidden;
+  font-size: calc(0.875em * var(--text));
+  text-align: center;
+  text-shadow: 0 0.0625em 0.375em rgb(0 0 0 / 0.9);
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.field { display: block; }
+
+.field span {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+}
+
+.field input {
+  width: 100%;
+  min-height: 2.75em;
+  border: 0;
+  border-radius: var(--corner);
+  background: rgb(12 13 17 / 0.72);
+  box-shadow: inset 0 0 0 0.0625em rgb(255 255 255 / 0.1);
+  font-size: 1em;
+  text-align: center;
+  appearance: textfield;
+}
+
+.field input::-webkit-inner-spin-button { display: none; }
+.field input::placeholder { color: var(--fsx-color-text-muted); }
+
+.act {
+  min-height: 3em;
+  border: 0;
+  border-radius: var(--corner);
+  background: rgb(38 40 49 / 0.88);
+  box-shadow: inset 0 0.0625em 0 rgb(255 255 255 / 0.09);
+  font-size: 0.9375em;
+  font-weight: 600;
+  cursor: pointer;
+  transition: transform var(--quick) var(--fsx-ease-out), opacity var(--quick) var(--fsx-ease);
+}
+
+.act:hover { background: rgb(54 57 69 / 0.92); }
+.act:active { transform: scale(0.97); }
+.act:disabled { opacity: 0.45; cursor: default; }
+.act-main { background: var(--fsx-color-accent); color: var(--fsx-color-on-accent); }
+.act-main:hover { background: var(--fsx-color-accent-hover); }
+
+/* While a stack of the bag is dragged, Use and Give take it. */
+.controls.takes .act { transform: scale(1.06); box-shadow: 0 0 0 0.125em rgb(245 245 246 / 0.35); }
+.controls .act.is-target { transform: scale(1.14); box-shadow: 0 0 0 0.125em var(--fsx-white); }
+
+.small { display: flex; justify-content: center; gap: 0.25em; }
+.small .tool { background: rgb(12 13 17 / 0.55); }
+.small .tool:hover { background: rgb(54 57 69 / 0.92); }
+
+.status {
+  min-height: 1.5em;
+  margin: 0;
+  color: var(--fsx-color-text-muted);
+  font-size: calc(0.8125em * var(--text));
+  text-align: center;
+  text-shadow: 0 0.0625em 0.375em rgb(0 0 0 / 0.9);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root { --quick: 0ms; }
+}

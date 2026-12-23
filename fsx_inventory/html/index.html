@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<!-- SPDX-License-Identifier: Apache-2.0 -->
+<!-- The inventory screen: the bag, a slim control column, and the second
+     board (the ground, a stash or a shop), with search over them. The design kit comes from
+     fsx_lib; this page adds the grids and their interactions. While the
+     inventory is closed everything is hidden (and unpainted) except the
+     small overlays shown by the game: the hotbar strip and what came into
+     or left the bag. None of them takes focus or input. -->
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>fsx_inventory</title>
+  <link rel="stylesheet" href="https://cfx-nui-fsx_lib/modules/style/kit/kit.css">
+  <link rel="stylesheet" href="./css/screen.css">
+  <link rel="stylesheet" href="./css/tile.css">
+  <link rel="stylesheet" href="./css/drawer.css">
+  <link rel="stylesheet" href="./css/overlays.css">
+  <script type="importmap">
+    { "imports": { "fsx-lib/": "https://cfx-nui-fsx_lib/modules/style/kit/" } }
+  </script>
+  <script type="module" src="./app.js"></script>
+</head>
+<body>
+  <main id="app" class="screen" hidden>
+    <div class="shade"></div>
+    <div id="deck" class="deck">
+      <div id="toolbar" class="toolbar">
+        <label id="search-box" class="search" data-icon="search">
+          <input id="search" type="text" maxlength="40" placeholder="Search" aria-label="Search both sides" spellcheck="false" autocomplete="off">
+        </label>
+        <div id="categories" class="chips" role="group" aria-label="Categories"></div>
+      </div>
+
+      <section id="bag" class="board" aria-label="Your bag">
+        <header class="head">
+          <h2 id="bag-title" class="title">Your bag</h2>
+          <span id="slots" class="slots"></span>
+          <button id="sort-bag" class="tool" type="button" data-icon="sort">Sort</button>
+        </header>
+        <div id="weight" class="load"><span class="load-line"><i></i></span><span class="load-text"></span></div>
+        <div id="grid" class="grid" role="grid" aria-label="Bag slots" data-side="bag" tabindex="-1"></div>
+      </section>
+
+      <aside id="controls" class="controls" aria-label="Actions">
+        <span id="selection" class="picked-name">Click a stack</span>
+        <label class="field" for="amount">
+          <span>Amount</span>
+          <input id="amount" type="number" min="0" max="100" step="1" inputmode="numeric" placeholder="All">
+        </label>
+        <button id="use" class="act act-main" type="button" disabled>Use</button>
+        <button id="give" class="act" type="button" disabled>Give</button>
+        <div class="small">
+          <button id="look-toggle" class="tool" type="button" data-icon="look" aria-label="Look and sound" title="Look and sound"></button>
+          <button id="help-toggle" class="tool" type="button" data-icon="keys" aria-label="Keys" title="Keys (H)"></button>
+          <button id="close" class="tool" type="button" data-icon="close" aria-label="Close" title="Close (Esc)"></button>
+        </div>
+      </aside>
+
+      <section id="other" class="board" aria-label="Ground">
+        <header class="head">
+          <h2 id="other-title" class="title">Ground</h2>
+          <span id="other-slots" class="slots"></span>
+          <button id="store" class="tool" type="button" data-icon="store" title="Put in what is already here">Store</button>
+          <button id="take" class="tool" type="button" data-icon="take" title="Take everything">Take all</button>
+          <button id="sort-other" class="tool" type="button" data-icon="sort" title="Sort" aria-label="Sort"></button>
+        </header>
+        <div id="other-weight" class="load"><span class="load-line"><i></i></span><span class="load-text"></span></div>
+        <p id="other-note" class="note" hidden></p>
+        <div id="other-grid" class="grid" role="grid" aria-label="Ground slots" data-side="panel" tabindex="-1"></div>
+      </section>
+      <p id="status" class="status" role="status" aria-live="polite"></p>
+    </div>
+
+    <aside id="drawer" class="drawer" aria-label="Look and sound" hidden>
+      <header class="drawer-head">
+        <h2 class="title">Look and sound</h2>
+        <button id="drawer-close" class="tool" type="button" data-icon="close" aria-label="Close"></button>
+      </header>
+      <div id="drawer-body" class="drawer-body"></div>
+      <footer class="drawer-foot">
+        <button id="drawer-reset" class="act" type="button">Back to the server's look</button>
+      </footer>
+    </aside>
+  </main>
+
+  <section id="help" class="help" aria-label="Shortcuts" hidden>
+    <dl>
+      <div><dt><kbd class="fsx-key">Drag</kbd></dt><dd>Move a stack. Onto another item, the two change places</dd></div>
+      <div><dt><kbd class="fsx-key">Ctrl</kbd> <kbd class="fsx-key">Click</kbd></dt><dd>Move across to the other side</dd></div>
+      <div><dt><kbd class="fsx-key">Ctrl</kbd> <kbd class="fsx-key">Shift</kbd> <kbd class="fsx-key">Click</kbd></dt><dd>Move half across</dd></div>
+      <div><dt><kbd class="fsx-key">Alt</kbd> <kbd class="fsx-key">Click</kbd></dt><dd>Use the item</dd></div>
+      <div><dt><kbd class="fsx-key">Shift</kbd> <kbd class="fsx-key">Drag</kbd></dt><dd>Move half</dd></div>
+      <div><dt><kbd class="fsx-key">Ctrl</kbd> <kbd class="fsx-key">Drag</kbd></dt><dd>Move one</dd></div>
+      <div><dt><kbd class="fsx-key">Alt</kbd> <kbd class="fsx-key">Drag</kbd></dt><dd>Choose how many</dd></div>
+      <div><dt><kbd class="fsx-key">Right-click</kbd></dt><dd>Split, give, drop, lock the slot, take attachments off</dd></div>
+      <div><dt><kbd class="fsx-key">Ctrl</kbd> <kbd class="fsx-key">C</kbd></dt><dd>Copy a weapon’s serial</dd></div>
+      <div><dt><kbd class="fsx-key">1</kbd> to <kbd class="fsx-key">5</kbd></dt><dd>Use the top row while the bag is closed</dd></div>
+    </dl>
+  </section>
+
+  <div id="tip" class="tip" role="tooltip" hidden></div>
+  <fsx-menu id="menu" compact hidden></fsx-menu>
+
+  <div id="split-layer" class="fsx-layer dialog-layer" hidden>
+    <fsx-dialog id="split" heading="Split stack" confirm-label="Split" cancel-label="Cancel">
+      <div class="amount">
+        <div class="amount-head">
+          <span id="split-what" class="amount-what"></span>
+          <output id="split-out" class="amount-out" for="split-range split-amount"></output>
+        </div>
+        <input id="split-range" class="fsx-range" type="range" min="1" max="1" step="1" value="1" aria-label="Amount">
+        <label class="amount-field">
+          <span class="fsx-muted">Amount</span>
+          <input id="split-amount" type="number" min="1" max="1" step="1" inputmode="numeric">
+        </label>
+      </div>
+    </fsx-dialog>
+  </div>
+
+  <div id="choose-layer" class="fsx-layer dialog-layer" hidden>
+    <fsx-menu id="chooser" heading="Give to"></fsx-menu>
+  </div>
+
+  <div id="confirm-layer" class="fsx-layer dialog-layer" hidden>
+    <fsx-dialog id="confirm" heading="The price changed" confirm-label="Buy" cancel-label="Keep my money"></fsx-dialog>
+  </div>
+
+  <inv-tile id="ghost" class="ghost" state="ghost" role="presentation" aria-hidden="true" hidden></inv-tile>
+
+  <div id="hotbar" class="hotbar" aria-label="Hotbar" hidden></div>
+  <div id="changes" class="changes" role="status" aria-live="polite"></div>
+
+  <fsx-toast-stack id="toasts" max="3"></fsx-toast-stack>
+</body>
+</html>

@@ -1,0 +1,310 @@
+# SPDX-License-Identifier: Apache-2.0
+# Items for the core. Copy this into your fsx.toml, below everything else, and
+# change what you like. An item may be in fsx.toml only once: leave out those
+# you have already. What players see of them is in fsx_inventory/items.lua.
+#
+#   label, mass_g   the name, and grams for one
+#   stack_limit     how many fit in one slot, up to 100
+#   unique          each one is an item of its own, with its own details
+#   use             it can be used: `consume` is how many that takes, `status`
+#                   the points it adds or takes
+#
+# ---- Food and drink ----
+
+[items.water]
+label = "Water"
+mass_g = 500
+stack_limit = 10
+use = { consume = 1, status = { thirst = 35 } }
+
+[items.sprunk]
+label = "Sprunk"
+mass_g = 350
+stack_limit = 10
+use = { consume = 1, status = { thirst = 30 } }
+
+[items.bread]
+label = "Bread"
+mass_g = 250
+stack_limit = 10
+use = { consume = 1, status = { hunger = 25 } }
+
+[items.burger]
+label = "Burger"
+mass_g = 350
+stack_limit = 10
+use = { consume = 1, status = { hunger = 40 } }
+
+[items.chicken_burger]
+label = "Chicken burger"
+mass_g = 350
+stack_limit = 10
+use = { consume = 1, status = { hunger = 35 } }
+
+[items.fries]
+label = "Fries"
+mass_g = 200
+stack_limit = 10
+use = { consume = 1, status = { hunger = 20 } }
+
+[items.pizza]
+label = "Pizza slice"
+mass_g = 250
+stack_limit = 10
+use = { consume = 1, status = { hunger = 30 } }
+
+[items.whole_pizza]
+label = "Pizza"
+mass_g = 1000
+stack_limit = 2
+use = { consume = 1, status = { hunger = 80 } }
+
+[items.pizza_box]
+label = "Pizza to go"
+mass_g = 1100
+stack_limit = 2
+use = { consume = 1, status = { hunger = 80 } }
+
+[items.taco]
+label = "Taco"
+mass_g = 300
+stack_limit = 10
+use = { consume = 1, status = { hunger = 30 } }
+
+[items.donut]
+label = "Donut"
+mass_g = 120
+stack_limit = 10
+use = { consume = 1, status = { hunger = 15 } }
+
+[items.mustard]
+label = "Mustard"
+mass_g = 300
+stack_limit = 5
+use = { consume = 1, status = { hunger = 5 } }
+
+# ---- Medicine and protection ----
+
+[items.bandage]
+label = "Bandage"
+mass_g = 100
+stack_limit = 20
+use = { consume = 1 }
+
+[items.medkit]
+label = "First aid kit"
+mass_g = 1200
+stack_limit = 5
+use = { consume = 1 }
+
+[items.body_armor]
+label = "Body armor"
+mass_g = 4000
+stack_limit = 1
+use = { consume = 1 }
+
+[items.parachute]
+label = "Parachute"
+mass_g = 7000
+stack_limit = 1
+use = { consume = 1 }
+
+# ---- Smoking and drugs ----
+
+[items.cigarette]
+label = "Cigarette"
+mass_g = 5
+stack_limit = 20
+use = { consume = 1 }
+
+[items.cigarette_pack]
+label = "Pack of cigarettes"
+mass_g = 100
+stack_limit = 10
+
+[items.weed_bag]
+label = "Bag of weed"
+mass_g = 30
+stack_limit = 20
+use = { consume = 1, status = { hunger = -10 } }
+
+[items.coke_bag]
+label = "Bag of cocaine"
+mass_g = 30
+stack_limit = 20
+use = { consume = 1, status = { thirst = -10 } }
+
+[items.meth_bag]
+label = "Bag of meth"
+mass_g = 30
+stack_limit = 20
+use = { consume = 1, status = { thirst = -15 } }
+
+# ---- Bags that hold items ----
+
+[items.backpack]
+label = "Backpack"
+mass_g = 800
+stack_limit = 1
+unique = true
+
+[items.briefcase]
+label = "Briefcase"
+mass_g = 1200
+stack_limit = 1
+unique = true
+
+[items.hard_case]
+label = "Hard case"
+mass_g = 2500
+stack_limit = 1
+unique = true
+
+[items.paper_bag]
+label = "Paper bag"
+mass_g = 50
+stack_limit = 1
+unique = true
+
+# ---- Tools ----
+# The package that works with a tool adds its use: docs/items.md.
+
+[items.phone]
+label = "Phone"
+mass_g = 200
+stack_limit = 1
+unique = true
+
+[items.radio]
+label = "Radio"
+mass_g = 400
+stack_limit = 1
+unique = true
+
+[items.lockpick]
+label = "Lockpick"
+mass_g = 50
+stack_limit = 10
+
+[items.repairkit]
+label = "Repair kit"
+mass_g = 2500
+stack_limit = 2
+
+[items.jerrycan]
+label = "Jerrycan"
+mass_g = 3000
+stack_limit = 1
+
+[items.handcuffs]
+label = "Handcuffs"
+mass_g = 300
+stack_limit = 5
+
+[items.zip_tie]
+label = "Zip tie"
+mass_g = 10
+stack_limit = 20
+
+[items.usb_drive]
+label = "USB drive"
+mass_g = 20
+stack_limit = 10
+
+# ---- Keys and documents ----
+
+[items.id_card]
+label = "ID card"
+mass_g = 10
+stack_limit = 1
+unique = true
+
+[items.driver_license]
+label = "Driving licence"
+mass_g = 10
+stack_limit = 1
+unique = true
+
+[items.bank_card]
+label = "Bank card"
+mass_g = 10
+stack_limit = 1
+unique = true
+
+[items.wallet]
+label = "Wallet"
+mass_g = 150
+stack_limit = 1
+unique = true
+
+[items.key_car]
+label = "Car key"
+mass_g = 30
+stack_limit = 1
+unique = true
+
+[items.key_standard]
+label = "Key"
+mass_g = 20
+stack_limit = 1
+unique = true
+
+[items.key_antique]
+label = "Old key"
+mass_g = 60
+stack_limit = 1
+unique = true
+
+# ---- Money and materials ----
+
+[items.cash_roll]
+label = "Cash roll"
+mass_g = 20
+stack_limit = 50
+
+[items.dirty_cash]
+label = "Dirty cash"
+mass_g = 20
+stack_limit = 50
+
+[items.scrap_metal]
+label = "Scrap metal"
+mass_g = 300
+stack_limit = 50
+
+# ---- Odds and ends ----
+
+[items.underwear]
+label = "Underwear"
+mass_g = 50
+stack_limit = 5
+
+[items.trash_burger]
+label = "Half a burger"
+mass_g = 150
+stack_limit = 10
+
+[items.trash_chips_bag]
+label = "Empty chips bag"
+mass_g = 10
+stack_limit = 20
+
+[items.trash_crushed_can]
+label = "Crushed can"
+mass_g = 20
+stack_limit = 20
+
+[items.trash_garbage_bag]
+label = "Garbage bag"
+mass_g = 2000
+stack_limit = 5
+
+[items.trash_mixed]
+label = "Litter"
+mass_g = 300
+stack_limit = 10
+
+[items.trash_moldy_bread]
+label = "Mouldy bread"
+mass_g = 200
+stack_limit = 10

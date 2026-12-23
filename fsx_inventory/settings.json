@@ -1,0 +1,103 @@
+{
+  "label": "Inventory",
+  "groups": [
+    {
+      "label": "Bag",
+      "settings": [
+        {"key": "bag.slots", "type": "number", "default": 50, "min": 0, "max": 64, "step": 1, "integer": true, "label": "Slots of every bag", "help": "0 leaves it to the core's configuration."},
+        {"key": "bag.mass", "type": "number", "default": 30, "min": 0, "max": 1000, "step": 0.5, "unit": "kg", "label": "Weight a bag can hold", "help": "0 leaves it to the core's configuration."}
+      ]
+    },
+    {
+      "label": "Size",
+      "settings": [
+        {"key": "size.columns", "type": "number", "default": 5, "min": 4, "max": 10, "step": 1, "integer": true, "player": true, "label": "Slots side by side"},
+        {"key": "size.rows", "type": "number", "default": 5, "min": 3, "max": 8, "step": 1, "integer": true, "player": true, "label": "Rows before it scrolls"},
+        {"key": "size.tile", "type": "number", "default": 115, "min": 60, "max": 150, "step": 5, "integer": true, "unit": "px", "player": true, "label": "Slot size"},
+        {"key": "size.gap", "type": "number", "default": 8, "min": 0, "max": 24, "step": 1, "integer": true, "unit": "px", "player": true, "label": "Space between slots"},
+        {"key": "size.text", "type": "number", "default": 100, "min": 80, "max": 140, "step": 5, "integer": true, "unit": "%", "player": true, "label": "Text size"}
+      ]
+    },
+    {
+      "label": "Look",
+      "settings": [
+        {"key": "look.layout", "type": "select", "default": "centre", "options": [{"value": "centre", "label": "Centre"}, {"value": "edges", "label": "Edges"}, {"value": "side", "label": "Beside you"}], "player": true, "label": "Where the boards are"},
+        {"key": "look.tile", "type": "select", "default": "glass", "options": [{"value": "glass", "label": "Glass"}, {"value": "solid", "label": "Solid"}, {"value": "clear", "label": "Clear"}, {"value": "outline", "label": "Outline"}], "player": true, "label": "Slots"},
+        {"key": "look.opacity", "type": "number", "default": 74, "min": 0, "max": 100, "step": 2, "integer": true, "unit": "%", "player": true, "label": "Board darkness"},
+        {"key": "look.corners", "type": "number", "default": 10, "min": 0, "max": 28, "step": 1, "integer": true, "unit": "px", "player": true, "label": "Round corners"},
+        {"key": "look.tilt", "type": "number", "default": 7, "min": 0, "max": 25, "step": 1, "integer": true, "unit": "°", "player": true, "label": "Turn inwards"},
+        {"key": "look.lean", "type": "number", "default": 2, "min": 0, "max": 20, "step": 1, "integer": true, "unit": "°", "player": true, "label": "Lean back"},
+        {"key": "look.backdrop", "type": "number", "default": 45, "min": 0, "max": 100, "step": 5, "integer": true, "unit": "%", "player": true, "label": "Darken the game"},
+        {"key": "look.blur", "type": "boolean", "default": true, "player": true, "label": "Blur the game"},
+        {"key": "look.accent", "type": "colour", "default": "", "auto": true, "player": true, "label": "Colour"}
+      ]
+    },
+    {
+      "label": "Slots",
+      "settings": [
+        {"key": "tile.names", "type": "boolean", "default": true, "player": true, "label": "Names"},
+        {"key": "tile.weights", "type": "boolean", "default": true, "player": true, "label": "Weights"},
+        {"key": "tile.picture", "type": "number", "default": 70, "min": 40, "max": 100, "step": 2, "integer": true, "unit": "%", "player": true, "label": "Picture size"},
+        {"key": "tile.rarity", "type": "select", "default": "light", "options": [{"value": "light", "label": "Light"}, {"value": "line", "label": "Line"}, {"value": "off", "label": "Off"}], "player": true, "label": "Rarity"}
+      ]
+    },
+    {
+      "label": "Effects",
+      "settings": [
+        {"key": "effects.open", "type": "select", "default": "rise", "options": [{"value": "rise", "label": "Rise"}, {"value": "unfold", "label": "Unfold"}, {"value": "slide", "label": "Slide"}, {"value": "zoom", "label": "Zoom"}, {"value": "fade", "label": "Fade"}, {"value": "off", "label": "Off"}], "player": true, "label": "Opening"},
+        {"key": "effects.hover", "type": "select", "default": "lift", "options": [{"value": "lift", "label": "Lift"}, {"value": "light", "label": "Light"}, {"value": "turn", "label": "Turn"}, {"value": "off", "label": "Off"}], "player": true, "label": "Under the pointer"},
+        {"key": "effects.speed", "type": "number", "default": 100, "min": 50, "max": 200, "step": 10, "integer": true, "unit": "%", "player": true, "label": "Speed"},
+        {"key": "effects.performance", "type": "boolean", "default": false, "player": true, "label": "Performance mode"}
+      ]
+    },
+    {
+      "label": "Sound",
+      "settings": [
+        {"key": "sound.enabled", "type": "boolean", "default": true, "player": true, "label": "Sounds"},
+        {"key": "sound.volume", "type": "number", "default": 35, "min": 0, "max": 100, "step": 5, "integer": true, "unit": "%", "player": true, "label": "Volume"}
+      ]
+    },
+    {
+      "label": "While the bag is closed",
+      "settings": [
+        {"key": "changes.enabled", "type": "boolean", "default": true, "player": true, "label": "Show items gained and lost"},
+        {"key": "changes.showMs", "type": "number", "default": 2600, "min": 500, "max": 10000, "step": 100, "integer": true, "unit": "ms", "player": true, "label": "Time of those cards"},
+        {"key": "hotbar.showMs", "type": "number", "default": 1600, "min": 300, "max": 10000, "step": 100, "integer": true, "unit": "ms", "player": true, "label": "Hotbar after using a slot"},
+        {"key": "hotbar.peekMs", "type": "number", "default": 3000, "min": 300, "max": 10000, "step": 100, "integer": true, "unit": "ms", "player": true, "label": "Hotbar after its key"}
+      ]
+    },
+    {
+      "label": "Tools",
+      "settings": [
+        {"key": "tools.search", "type": "boolean", "default": true, "label": "Search"},
+        {"key": "tools.categories", "type": "boolean", "default": true, "label": "Categories"},
+        {"key": "tools.sort", "type": "boolean", "default": true, "label": "Sort button"},
+        {"key": "tools.all", "type": "boolean", "default": true, "label": "Take all and store buttons"},
+        {"key": "tools.locks", "type": "boolean", "default": true, "label": "Locked slots"}
+      ]
+    },
+    {
+      "label": "World",
+      "settings": [
+        {"key": "places.marker.shop", "type": "boolean", "default": true, "label": "Markers at shops"},
+        {"key": "places.marker.stash", "type": "boolean", "default": true, "label": "Markers at stashes"},
+        {"key": "drops.model", "type": "text", "max": 64, "default": "prop_paper_bag_small", "label": "Prop of items on the ground"},
+        {"key": "drops.marker", "type": "boolean", "default": false, "label": "Markers over items on the ground"}
+      ]
+    },
+    {
+      "label": "Rules",
+      "settings": [
+        {"key": "give.showNames", "type": "boolean", "default": true, "label": "Show character names when giving"},
+        {"key": "reach.give", "type": "number", "default": 3, "min": 1, "max": 10, "step": 0.5, "unit": "m", "label": "Reach for giving"},
+        {"key": "reach.drop", "type": "number", "default": 2.5, "min": 1, "max": 10, "step": 0.5, "unit": "m", "label": "Reach for items on the ground"},
+        {"key": "search.enabled", "type": "boolean", "default": true, "label": "Searching other players"},
+        {"key": "search.down", "type": "boolean", "default": true, "label": "Search someone who is down"},
+        {"key": "search.handsUp", "type": "boolean", "default": true, "label": "Search someone with their hands up"},
+        {"key": "search.reach", "type": "number", "default": 2, "min": 1, "max": 5, "step": 0.5, "unit": "m", "label": "Reach for a search"},
+        {"key": "vehicles.enabled", "type": "boolean", "default": true, "label": "Trunks and gloveboxes"},
+        {"key": "vehicles.openBoot", "type": "boolean", "default": true, "label": "Lift the lid of an open trunk"}
+      ]
+    }
+  ]
+}
