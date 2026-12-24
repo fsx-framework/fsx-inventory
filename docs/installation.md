@@ -12,8 +12,9 @@
 
 | You need | |
 |---|---|
-| [FSX Core](https://github.com/fsx-framework/fsx-core) | 1.0 or newer, with the modules `inventory`, `shop` and `vehicles` |
+| [FSX Core](https://github.com/fsx-framework/fsx-core) | 1.0 or newer, with the modules `identity`, `groups`, `economy`, `inventory`, `shop` and `vehicles`. The ready food and drinks also need `status` |
 | [fsx_lib](https://github.com/fsx-framework/fsx-lib) | 0.1.0 or newer |
+| A character script | For example [fsx-characters](https://github.com/fsx-framework/fsx-characters) |
 | FXServer | The build FSX Core needs, with OneSync enabled |
 
 `fsx.toml` needs this line, so that you can approve packages:

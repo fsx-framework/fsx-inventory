@@ -18,7 +18,7 @@ local function problem(p, here)
         return 'TOO_FAR'
     end
     if p.forced then return nil end
-    if not Reach.alive(p.source, Config.use.deadHealth) then return Config.search.down and nil or 'NOT_YIELDING' end
+    if not Reach.alive(p.source, Config.use.deadHealth) then return not Config.search.down and 'NOT_YIELDING' or nil end
     if Config.search.handsUp and Player(p.source).state['fsx:handsUp'] == true then return nil end
     return 'NOT_YIELDING'
 end

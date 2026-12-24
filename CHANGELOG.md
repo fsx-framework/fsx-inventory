@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.1.1
+
+- Closing the inventory while it loads no longer causes an error.
+- `search.down` works: players who are down can be searched when it is on.
+- Installation: every module the package needs, and a character script.
+
 ## 0.1.0
 
 First version. Needs FSX Core 1.0 and fsx_lib 0.1.0 or newer.

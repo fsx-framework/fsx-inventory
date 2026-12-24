@@ -5,7 +5,7 @@
 fx_version 'cerulean'
 game 'gta5'
 
-version '0.1.0'
+version '0.1.1'
 fsx_sdk '>=1.0.0 <2.0.0'
 description 'FSX inventory'
 

@@ -367,7 +367,8 @@ function Inv.readLoop(s)
         if not actor or not s.open then break end
         local bag, bagErr, panelView, panelErr
         if need.bag then bag, bagErr = Inv.readBag(actor) end
-        if need.panel and panel then panelView, panelErr = readPanel(s, actor) end
+        -- The page may have closed, or changed its panel, while the bag was read.
+        if need.panel and panel and s.panel == panel then panelView, panelErr = readPanel(s, actor) end
         if Inv.stopped or Inv.sessions[s.source] ~= s then return end
         if need.panel and s.panel ~= panel then
             -- The panel changed during the read: this view is of the old
