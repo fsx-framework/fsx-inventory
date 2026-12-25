@@ -6,6 +6,7 @@
 - [Keys](#keys)
 - [Colours and markers](#colours-and-markers)
 - [config.lua](#configlua)
+- [What the core decides](#what-the-core-decides)
 
 ## Change a setting
 
@@ -217,3 +218,25 @@ These are not in `settings.cfg`. An update replaces the file, so note your chang
 | `rate.moves` | 96, 16 | The same for moving, taking and buying |
 | `settle.delaysMs` | 500 to 8000 | Waits before asking the core again how a change ended |
 | `list.maxPages`, `list.maxRestarts` | 8, 3 | Limits for reading one bag or stash |
+
+## What the core decides
+
+The core keeps the items and checks every move, so these are in `fsx.toml`. They count for other inventories as well.
+
+| What | In `fsx.toml` | Guide |
+|---|---|---|
+| Items: name, weight, stack size | `[items.<id>]` | [Items](items.md#keys-in-fsxtoml) |
+| What food, drinks and medicine give | `use.status` of the item | [Items](items.md#keys-in-fsxtoml) |
+| Size of a bag, when `bag.slots` or `bag.mass` is `0` | `[inventory.default_bag]` | [Bag](#bag) |
+| Items on the ground: size, how long they stay | `[inventory.drops]` | [Places](places.md#items-on-the-ground) |
+| Size of trunks and gloveboxes | `[vehicles.storage.<class>]` | [Places](places.md#trunks-and-gloveboxes) |
+| Stashes: size, place, who may open them | `[stashes.<id>]` | [Places](places.md#stashes) |
+| Shops: stock and prices | `[merchants.<id>]`, `[offers."<id>"]` | [Places](places.md#shops) |
+| Items of a new character | `items` of `[identity.starter]`, such as `items = { water = 2 }` | |
+| Decimals of the money | `minor_digits` of `[economy]` | `digits` in `currencies` of [`config.lua`](#configlua) must be the same |
+
+Check the file after a change, then restart the core:
+
+```sh
+fsx-server check --config fsx.toml
+```
