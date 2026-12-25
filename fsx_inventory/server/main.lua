@@ -445,6 +445,8 @@ end
 -- the inventory yet (no character, a server that is starting)
 local knocks = {}
 local KNOCK = { burst = 6, perSecond = 2 }
+-- what stays in its place while the inventory is open (leave.distance)
+local PLACES = { stash = true, shop = true, vehicle = true }
 
 --- Tell `src` why the inventory did not open, at most a few times a
 --- second: a client that is not ready cannot make the server talk freely.
@@ -484,6 +486,7 @@ function Inv.open(src, intent)
     else
         panel = Inv.groundPanel(here)
     end
+    if here and PLACES[panel.kind] and panel.part ~= 'glovebox' then panel.start = here.pos end
     s.open, s.panel = true, panel
     Inv.want(s, 'open', true)
     Inv.ensureTick()
@@ -492,11 +495,19 @@ end
 
 -- ------------------------------------------------------------ reach
 
+--- Whether the player went further from where a place was opened than
+--- leave.distance allows. A glovebox moves along with the player.
+local function strayed(p, here)
+    local most = Config.leave.distance
+    return most > 0 and p.start ~= nil and Reach.dist(p.start, here.pos) > most
+end
+
 --- Whether player `s` is still in reach of its panel's container or shop.
 function Inv.inReach(s, p, here)
     here = here or Reach.where(s.source)
     if not here or not p then return false end
     if p.kind == 'person' then return Search.inReach(p, here) end
+    if strayed(p, here) then return false end
     if p.inside then return Pouch.carried(s, p) end
     if p.kind == 'stash' or p.kind == 'shop' then return Reach.near(here, p.position, p.radius, p.bucket) end
     if p.kind == 'vehicle' then return Trunk.near(s.source, p.entity, p.part, here) end
@@ -507,8 +518,9 @@ function Inv.inReach(s, p, here)
     return true -- the empty ground is wherever the player is
 end
 
---- Out of reach of a stash, a shop or a drop: the panel turns back to the
---- ground where the player stands. An empty ground shows a drop that has
+--- Out of reach of a stash, a shop, a trunk or a person: the inventory
+--- closes, or with leave.close off shows the ground instead, as it does out
+--- of reach of a drop. An empty ground shows a drop that has
 --- come into reach.
 local function checkPanel(s, here)
     local p = s.panel
@@ -516,6 +528,7 @@ local function checkPanel(s, here)
     if p.kind ~= 'ground' then
         if not Inv.inReach(s, p, here) then
             Inv.notice(s.source, { code = 'LEFT', label = p.label })
+            if Config.leave.close and not p.inside then return Inv.close(s, true) end
             s.panel = Inv.groundPanel(here)
             Inv.want(s, nil, true)
         end

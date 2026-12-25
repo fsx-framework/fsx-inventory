@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+
+- The inventory closes when the player walks away from the stash, shop, trunk or person they opened. `leave.close` set to `false` keeps the bag open, `leave.distance` sets a distance of its own.
+
 ## 0.1.1
 
 - Closing the inventory while it loads no longer causes an error.

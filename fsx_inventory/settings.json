@@ -95,6 +95,8 @@
         {"key": "search.down", "type": "boolean", "default": true, "label": "Search someone who is down"},
         {"key": "search.handsUp", "type": "boolean", "default": true, "label": "Search someone with their hands up"},
         {"key": "search.reach", "type": "number", "default": 2, "min": 1, "max": 5, "step": 0.5, "unit": "m", "label": "Reach for a search"},
+        {"key": "leave.close", "type": "boolean", "default": true, "label": "Close when the player walks away"},
+        {"key": "leave.distance", "type": "number", "default": 0, "min": 0, "max": 50, "step": 0.5, "unit": "m", "label": "Leave a place this far away"},
         {"key": "vehicles.enabled", "type": "boolean", "default": true, "label": "Trunks and gloveboxes"},
         {"key": "vehicles.openBoot", "type": "boolean", "default": true, "label": "Lift the lid of an open trunk"}
       ]

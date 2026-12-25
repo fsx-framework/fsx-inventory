@@ -62,6 +62,13 @@ Config = {
     -- from where another resource opened a stash for them.
     reach = { drop = 2.5, give = 3.0, stash = 3.0, feet = 0.95, tickMs = 1000, bucket = 0 },
 
+    -- Out of reach of an open stash, shop, trunk or searched player the
+    -- inventory closes; with `close = false` only that side goes away.
+    -- `distance`: also once the player is this many metres from where they
+    -- opened a stash, a shop or a trunk, however far its reach is. 0: only
+    -- the reach counts.
+    leave = { close = true, distance = 0 },
+
     -- Trunks and gloveboxes of registered vehicles (the core's
     -- [vehicles.storage] sizes them), opened with the bag key by the owner
     -- or a character with a key: the trunk from behind the vehicle while it

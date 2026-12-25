@@ -25,7 +25,7 @@
 | Close | F2 or Escape |
 | See the shortcuts | H |
 
-A panel closes when the player walks too far away from it.
+The inventory closes when the player walks too far away from the panel, or only the panel does: see `leave.close` in [the settings](configuration.md#rules).
 
 ## Move items
 
