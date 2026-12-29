@@ -5,6 +5,7 @@ To give, take, count or read items, use the [functions of the core](https://gith
 - [Functions](#functions)
 - [Open a stash](#open-a-stash)
 - [Search a player](#search-a-player)
+- [When a player moves an item](#when-a-player-moves-an-item)
 - [Refuse an action](#refuse-an-action)
 - [Buttons on an item](#buttons-on-an-item)
 - [States](#states)
@@ -18,7 +19,9 @@ All of them are server exports: `exports.fsx_inventory:open(source)`.
 |---|---|---|
 | `open(source)` | Opens the player's bag beside the ground | nothing |
 | `openStash(source, stashId)` | [Opens a stash](#open-a-stash) | `true` if it opens |
-| `search(source, target)` | [Shows the bag of `target`](#search-a-player) to `source` | `true` if it opens |
+| `openVehicle(source, netId, part)` | [Opens the trunk or glovebox](#trunks-and-gloveboxes) of a vehicle | `true` if it opens |
+| `addVehicleStash(find)` | [Gives vehicles that are not registered a stash](#trunks-and-gloveboxes) | `false` if `find` is not a function |
+| `search(source, target, forced)` | [Shows the bag of `target`](#search-a-player) to `source` | `true` if it opens |
 | `close(source)` | Closes the inventory | `true` if it was open |
 | `isOpen(source)` | | `true` while it is open |
 | `addCheck(check)` | [Refuses actions](#refuse-an-action) | `false` if `check` is not a function |
@@ -39,6 +42,31 @@ end)
 - The function does not ask whether the player may open it. Check that first, as above. `group` and `owner` of the stash in `fsx.toml` still count.
 - The stash must be in `fsx_stashes` of `fsx_inventory/fxmanifest.lua`. For stashes that your script makes with `FSX.stash.define`, add `'@my_motel'`. [Approve the package](installation.md#install) afterwards.
 
+## Trunks and gloveboxes
+
+```lua
+exports.fsx_inventory:openVehicle(source, netId, 'trunk') -- or 'glovebox'
+```
+
+The rules are those of the inventory key: the player stands close to the vehicle or sits in front, has a key, and the trunk is not locked.
+
+Only registered vehicles have a trunk and a glovebox. For others, such as the vans of a job, your script can name a stash:
+
+```lua
+exports.fsx_inventory:addVehicleStash(function(vehicle)
+    if vehicle.part == 'trunk' and isJobVan(vehicle.plate) then return 'van_tools' end
+end)
+```
+
+| Field | Meaning |
+|---|---|
+| `source` | The player |
+| `netId`, `entity` | The vehicle, on the server |
+| `plate` | Its plate |
+| `part` | `trunk` or `glovebox` |
+
+Everybody who reaches the vehicle can open such a stash, unless it is locked. It has to be in `fsx_stashes`, as in [Open a stash](#open-a-stash).
+
 ## Search a player
 
 ```lua
@@ -46,6 +74,16 @@ exports.fsx_inventory:search(source, target)
 ```
 
 `/search` needs the other player to be down or to have their hands up. This function does not, so check first who calls it, such as a police officer on duty. The distance still counts: `search.reach` in [the settings](configuration.md#rules).
+
+`search(source, target, false)` follows the rules of `/search`, and closes when the other player gets up or lowers their hands.
+
+## When a player moves an item
+
+```lua
+AddEventHandler('fsx_inventory:moved', function(source) end)
+```
+
+Runs on the server after an item went into another slot of the same bag. `player.changed` does not tell about it.
 
 ## Refuse an action
 
@@ -115,6 +153,9 @@ end)
 | State | On | Meaning |
 |---|---|---|
 | `fsx:handsUp` | The player | `true` while their hands are up. The inventory sets it |
+| `fsx:down` | The player | Set it while they lie on the ground: the bag stays closed |
+| `fsx:cuffed` | The player | Set it while they wear handcuffs: the bag stays closed |
+| `fsx:busy` | The player | Set it while your script keeps their hands busy: they cannot open the bag, your script can |
 | `fsx:locked` | The vehicle | Whether it is locked. Your key script [sets it](places.md#trunks-and-gloveboxes) |
 
 ## Weapon scripts

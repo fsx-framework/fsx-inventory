@@ -438,9 +438,10 @@ end
 --- sent; then the rate limit, the place (in reach, from the server's own
 --- position) and the bag itself. `intent` is nil (the ground) or
 --- `{ kind = 'stash'|'shop', id }`, `{ kind = 'vehicle', net, part }`,
---- which shows the ground when that vehicle has nothing to open, or from
+--- which shows the ground when that vehicle has nothing to open (with
+--- `only`: opens nothing), or from
 --- another resource `{ kind = 'any', id }` and `{ kind = 'person', panel }`.
---- Returns true once it is on its way.
+--- `asked`: for another resource. Returns true once it is on its way.
 -- player source -> token bucket for replies to players who cannot open
 -- the inventory yet (no character, a server that is starting)
 local knocks = {}
@@ -456,8 +457,29 @@ local function refuse(src, text)
     if ok then tell(src, text) end
 end
 
-function Inv.open(src, intent)
+local BOUND = { down = 'You cannot reach your bag now.', cuffed = 'Your hands are cuffed.', busy = 'Your hands are busy.' }
+
+--- What a player reads whose bag stays closed, or nil. `asked`: another
+--- resource opens it, and that one knows what the player is busy with.
+local function bound(src, asked)
+    local state = Player(src).state
+    for key, text in pairs(BOUND) do
+        if Config.shut[key] and state['fsx:' .. key] and not (asked and key == 'busy') then return text end
+    end
+    return nil
+end
+
+for key in pairs(BOUND) do
+    AddStateBagChangeHandler('fsx:' .. key, nil, function(bag, _, value)
+        local s = value and Config.shut[key] and Inv.sessions[tonumber(bag:match('^player:(%d+)$'))]
+        if s and s.open then Inv.close(s, true) end
+    end)
+end
+
+function Inv.open(src, intent, asked)
     if Inv.stopped or GetPlayerName(src) == nil then return end -- not a connected player
+    local why = bound(src, asked)
+    if why then return refuse(src, why) end
     if not Inv.linkReady then return refuse(src, 'The server is reconnecting. Try again in a moment.') end
     local _, unregistered = FSX.hasCapability('inventory.read')
     if unregistered and unregistered.code == 'NOT_READY' then
@@ -478,6 +500,7 @@ function Inv.open(src, intent)
         local code
         panel, code = Trunk.panel(src, intent, here)
         if code then Inv.notice(src, { code = code }) end
+        if not panel and intent.only then return end
         panel = panel or Inv.groundPanel(here)
     elseif intent then
         local code, label
@@ -698,7 +721,7 @@ watch('inventory.container', function(e)
         local p = s.open and s.panel
         if p then
             if change.kind == 'stash' then
-                if p.kind == 'stash' and p.id == change.id and (change.characterId == nil or change.characterId == s.characterId) then
+                if p.ref and p.ref.kind == 'stash' and p.id == change.id and (change.characterId == nil or change.characterId == s.characterId) then
                     Inv.want(s, nil, true)
                 end
             elseif p.ref and p.id == change.id and p.part == change.part then

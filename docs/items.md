@@ -105,7 +105,7 @@ Config.items.bread = {
     rarity = 'common',
     use = {
         anim = { dict = 'mp_player_inteat@burger', clip = 'mp_player_int_eat_burger', flag = 49 },
-        prop = { model = 'prop_cs_burger_01', bone = 28422, pos = { x = 0.0, y = 0.0, z = -0.02 }, rot = { x = 0.0, y = 0.0, z = 0.0 } },
+        prop = { model = 'prop_cs_burger_01', bone = 60309, pos = { x = 0.0, y = 0.0, z = -0.02 }, rot = { x = 0.0, y = 0.0, z = 0.0 } },
         duration = 4000,
         label = 'Eating',
     },
@@ -132,7 +132,7 @@ These go into `use` in `items.lua`:
 | Key | Meaning |
 |---|---|
 | `anim` | The animation: `dict`, `clip` and `flag`. With flag 49 the player can walk meanwhile |
-| `prop` | What the player holds: `model`, `bone`, `pos` and `rot`. Bone 28422 is the right hand |
+| `prop` | What the player holds: `model`, `bone`, `pos` and `rot`. Bone 60309 is the left hand, which the game's eating and drinking animations use, and 28422 the right hand |
 | `duration` | How long it takes, 500 to 15,000 milliseconds |
 | `label` | The words on the progress bar |
 | `health` | Health it gives back, up to 200 |

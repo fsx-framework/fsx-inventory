@@ -93,6 +93,7 @@ class InvTile extends HTMLElement {
     this.$name.textContent = text.name;
     this.$key.textContent = text.hotkey;
     this.$wear.hidden = text.condition === null;
+    this.toggleAttribute('broken', text.condition === 0);
     if (text.condition !== null) {
       this.$wear.dataset.look = wear(text.condition);
       this.$bar.style.transform = `scaleX(${text.condition / 100})`;
@@ -107,7 +108,7 @@ class InvTile extends HTMLElement {
     const slot = `Slot ${a['slot-number'] ?? ''}${text.hotkey ? `, key ${text.hotkey}` : ''}`;
     if (text.empty) return `${slot}, empty`;
     const rest = [text.name, a.quantity, text.note || text.weight, text.ammo === null ? '' : `${text.ammo} rounds`,
-      text.condition === null ? '' : `condition ${text.condition} %`, a.state === 'pending' ? 'waiting for the server' : ''];
+      text.condition === null ? '' : text.condition === 0 ? 'broken' : `condition ${text.condition} %`, a.state === 'pending' ? 'waiting for the server' : ''];
     return [slot, ...rest.filter(Boolean)].join(', ');
   }
 

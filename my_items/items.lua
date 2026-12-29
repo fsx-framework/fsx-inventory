@@ -9,7 +9,7 @@ Config.items.fish_taco = {
     text = 'Fried fish, cabbage and lime.',
     use = {
         anim = { dict = 'mp_player_inteat@burger', clip = 'mp_player_int_eat_burger', flag = 49 },
-        prop = { model = 'prop_taco_01', bone = 28422, pos = { x = 0.0, y = 0.0, z = -0.02 }, rot = { x = 0.0, y = 0.0, z = 0.0 } },
+        prop = { model = 'prop_taco_01', bone = 60309, pos = { x = 0.0, y = 0.0, z = -0.02 }, rot = { x = 0.0, y = 0.0, z = 0.0 } },
         duration = 4000,
         label = 'Eating',
     },

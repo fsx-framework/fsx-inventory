@@ -219,7 +219,14 @@
 
 .search input:focus-visible { box-shadow: none; }
 
-.chips { display: flex; gap: 0.25em; }
+.chips {
+  display: flex;
+  gap: 0.25em;
+  padding: 0.25em;
+  border-radius: 2em;
+  background: rgb(12 13 17 / 0.72);
+  box-shadow: inset 0 0 0 0.0625em rgb(255 255 255 / 0.1);
+}
 .chips:empty { display: none; }
 
 .chip {
@@ -227,14 +234,13 @@
   border: 0;
   border-radius: 2em;
   background: none;
-  color: var(--fsx-color-text-muted);
+  color: var(--fsx-gray-200);
   font-size: calc(0.875em * var(--text));
-  text-shadow: 0 0.0625em 0.25em rgb(0 0 0 / 0.8);
   cursor: pointer;
 }
 
 .chip:hover { color: var(--fsx-color-text); }
-.chip[aria-pressed="true"] { background: rgb(245 245 246 / 0.92); color: #0c0d11; text-shadow: none; }
+.chip[aria-pressed="true"] { background: rgb(245 245 246 / 0.92); color: #0c0d11; }
 
 /* ------------------------------------------------------------ buttons */
 

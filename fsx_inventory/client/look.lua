@@ -1,13 +1,14 @@
 -- SPDX-License-Identifier: Apache-2.0
 -- The look of the page: the owner's settings and the player's own choices
 -- (fsx_lib's FSXOptions) on their way to it, the blur of the game behind it,
--- and each character's locked slots, kept on the player's computer.
+-- the HUD that makes room, and each character's locked slots, kept on the
+-- player's computer.
 
 InvLook = {}
 
 local BLUR_MS = 180
 local MAX_SLOT = 64
-local blurred = false
+local blurred, hidden = false, false
 
 local function push()
     SendNUIMessage({
@@ -15,6 +16,7 @@ local function push()
         look = {
             size = Config.size, look = Config.look, tile = Config.tile,
             effects = Config.effects, sound = Config.sound, tools = Config.tools,
+            hotbar = Config.hotbar,
         },
     })
 end
@@ -25,13 +27,22 @@ local function blur(on)
     if on then TriggerScreenblurFadeIn(BLUR_MS + 0.0) else TriggerScreenblurFadeOut(BLUR_MS + 0.0) end
 end
 
+--- A HUD hides while this state is set.
+local function page(on)
+    if on == hidden then return end
+    hidden = on
+    LocalPlayer.state:set('fsx:page', on or nil, false)
+end
+
 --- The bag is on the screen.
 function InvLook.opened()
+    page(Config.look.hideHud == true)
     blur(Config.look.blur == true and not Config.effects.performance)
 end
 
 --- It is gone.
 function InvLook.closed()
+    page(false)
     blur(false)
 end
 

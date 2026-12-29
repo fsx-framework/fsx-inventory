@@ -70,6 +70,8 @@ end
 function Queue.save(s, actor, kind, input, send, finish, apply)
     local ok, err = Ops.start(s, actor, kind, input, send, {
         done = function(who, _, receipt)
+            -- the core tells nobody about a move inside the bag
+            if kind == 'move' and receipt.status == 'committed' then TriggerEvent(GetCurrentResourceName() .. ':moved', who.source) end
             -- Settled later, after the player came back: show what it left.
             if who ~= s or not s.job then return Inv.want(who, 'full', true) end
             if receipt.status ~= 'committed' then

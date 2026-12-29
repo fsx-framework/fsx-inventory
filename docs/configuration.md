@@ -80,6 +80,7 @@ Backpacks have their size [in `items.lua`](items.md#bags-that-hold-items). Stash
 | `look.lean` | `2` | 0–20° | How far they lean back |
 | `look.backdrop` | `45` | 0–100 % | How dark the game gets behind them |
 | `look.blur` | `true` | `true`, `false` | Blur the game behind them |
+| `look.hideHud` | `true` | `true`, `false` | Hide the HUD while the bag is open. Works with every HUD that reads the state `fsx:page` |
 | `look.accent` | empty | a colour | A colour such as `#2f80ed`. Empty uses `theme.accent` |
 
 ### Slots
@@ -115,6 +116,7 @@ Backpacks have their size [in `items.lua`](items.md#bags-that-hold-items). Stash
 | `changes.showMs` | `2600` | 500–10,000 ms | How long those cards show |
 | `hotbar.showMs` | `1600` | 300–10,000 ms | How long the hotbar shows after using a slot |
 | `hotbar.peekMs` | `3000` | 300–10,000 ms | How long it shows after its own key |
+| `hotbar.bottom` | `8.5` | 0–90 % | How far it is from the lower edge of the screen. The cards show above it |
 
 ### Tools
 
@@ -148,6 +150,9 @@ Backpacks have their size [in `items.lua`](items.md#bags-that-hold-items). Stash
 | `search.reach` | `2` | 1–5 m | How near they must be |
 | `leave.close` | `true` | `true`, `false` | The inventory closes when the player leaves the stash, shop, trunk or person they opened. `false` keeps the bag open and closes only the other side |
 | `leave.distance` | `0` | 0–50 m | Also leave a stash, a shop or a trunk this far from where it was opened. `0` counts only the reach of the place |
+| `shut.down` | `true` | `true`, `false` | Players who are down cannot open their bag |
+| `shut.cuffed` | `true` | `true`, `false` | Players in handcuffs cannot open their bag |
+| `shut.busy` | `true` | `true`, `false` | Players whose hands are busy cannot open their bag |
 | `vehicles.enabled` | `true` | `true`, `false` | Trunks and gloveboxes |
 | `vehicles.openBoot` | `true` | `true`, `false` | Lift the lid while the trunk is open |
 

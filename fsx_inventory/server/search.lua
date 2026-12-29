@@ -47,7 +47,7 @@ function Search.open(src, target, forced)
         Inv.notice(src, { code = code, label = code == 'TOO_FAR' and p.label or nil })
         return false
     end
-    if not Inv.open(src, { kind = 'person', panel = p }) then return false end
+    if not Inv.open(src, { kind = 'person', panel = p }, forced) then return false end
     Inv.notice(target, { code = 'SEARCHED' })
     return true
 end

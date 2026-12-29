@@ -27,8 +27,9 @@ Config = {
 
     -- How long the hotbar shows: after using a slot, and after its own key.
     -- The hotbar key and the cards below need `inventory` in the core's
-    -- [adapter] client_fields.
-    hotbar = { showMs = 1600, peekMs = 3000 },
+    -- [adapter] client_fields. `bottom` is its height over the lower edge of
+    -- the screen, in percent.
+    hotbar = { showMs = 1600, peekMs = 3000, bottom = 8.5 },
 
     -- A small card for what came into or left the bag while it is closed.
     changes = { enabled = true, showMs = 2600 },
@@ -68,6 +69,11 @@ Config = {
     -- opened a stash, a shop or a trunk, however far its reach is. 0: only
     -- the reach counts.
     leave = { close = true, distance = 0 },
+
+    -- The bag stays closed while the player state `fsx:down`, `fsx:cuffed`
+    -- or `fsx:busy` is set (docs/scripting.md). Another resource may open it
+    -- for a player who is busy.
+    shut = { down = true, cuffed = true, busy = true },
 
     -- Trunks and gloveboxes of registered vehicles (the core's
     -- [vehicles.storage] sizes them), opened with the bag key by the owner

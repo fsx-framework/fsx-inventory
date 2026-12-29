@@ -4,8 +4,9 @@
 -- own view: the entity, the routing bucket, the distance, the seat and the
 -- lock. Which registered vehicle it is comes from FSX.vehicles, and who
 -- may open it (the owner, or a character with a key) is the core's to
--- decide on every call. A vehicle nobody registered has no storage: the
--- ground shows instead.
+-- decide on every call. A vehicle nobody registered has no storage of its
+-- own: another resource may lend it a stash (Trunk.lend), else the ground
+-- shows instead.
 
 Trunk = {}
 
@@ -49,6 +50,34 @@ function Trunk.near(src, entity, part, here)
     return at ~= nil and Reach.dist(here.pos, at) <= Config.vehicles.reach
 end
 
+-- ------------------------------------------------------------ vehicles the core does not know
+
+local lenders = {} -- { resource, fn }
+
+--- `fn({ source, entity, netId, plate, part })` returns the ID of a stash
+--- for the trunk or glovebox of a vehicle that is not registered, or nil.
+function Trunk.lend(resource, fn)
+    lenders[#lenders + 1] = { resource = resource, fn = fn }
+end
+
+function Trunk.forget(resource)
+    for i = #lenders, 1, -1 do
+        if lenders[i].resource == resource then table.remove(lenders, i) end
+    end
+end
+
+local function lent(what)
+    for _, l in ipairs(lenders) do
+        local ok, id = pcall(l.fn, what)
+        if not ok then
+            print(('[fsx_inventory] the stashes for vehicles of %s failed: %s'):format(l.resource, tostring(id)))
+        elseif Bag.catalogKey(id) then
+            return id
+        end
+    end
+    return nil
+end
+
 --- The panel for the vehicle a client names (`{ net, part }`), or nil and
 --- a code worth telling the player (nil: show the ground and say nothing).
 function Trunk.panel(src, target, here)
@@ -58,10 +87,15 @@ function Trunk.panel(src, target, here)
     local entity = NetworkGetEntityFromNetworkId(net)
     if not Trunk.near(src, entity, target.part, here) then return nil end
     local id = FSX.vehicles.fromEntity(entity)
-    if type(id) ~= 'string' then return nil end
+    local ref = type(id) == 'string' and { kind = 'vehicle', id = id, part = target.part } or nil
+    if not ref then
+        id = #lenders > 0 and lent({
+            source = src, entity = entity, netId = net, plate = GetVehicleNumberPlateText(entity):match('^%s*(.-)%s*$'), part = target.part,
+        })
+        -- a lender may take its time
+        if not id or not Trunk.near(src, entity, target.part, Reach.where(src)) then return nil end
+        ref = { kind = 'stash', id = id }
+    end
     if target.part == 'trunk' and locked(entity) then return nil, 'VEHICLE_LOCKED' end
-    return {
-        kind = 'vehicle', id = id, part = target.part, ref = { kind = 'vehicle', id = id, part = target.part },
-        label = PARTS[target.part], entity = entity,
-    }
+    return { kind = 'vehicle', id = id, part = target.part, ref = ref, label = PARTS[target.part], entity = entity }
 end

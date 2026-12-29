@@ -13,6 +13,7 @@ const TEXT = Object.freeze({
   NO_ROOM: 'There is no free slot on the other side.',
   NO_SORT_ROOM: 'Keep one slot free to sort.',
   NOTHING_TO_MOVE: 'There is nothing to move.',
+  NOTHING_ALIKE: 'Store moves items that are already in there. You carry none of them.',
   LOCKED_SLOT: 'That slot is locked. Right-click it to unlock it.',
   DRAG_TO_BUY: 'Drag it into your bag to buy it.',
   NO_CAPACITY: 'There is no room for that many.',

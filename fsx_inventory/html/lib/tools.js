@@ -161,5 +161,6 @@ export function storeMatching(state, items, locked = []) {
   if (state.info.kind === 'shop' || state.info.empty) return { error: 'NOTHING_TO_MOVE' };
   const there = new Set(Object.values(state.panel.stacks).map((s) => s.itemId));
   const slots = slotsOf(state.bag).filter((slot) => !locked.includes(slot) && there.has(stackAt(state.bag, slot).itemId));
+  if (!slots.length) return { error: 'NOTHING_ALIKE' };
   return across(state, 'bag', slots, items);
 }

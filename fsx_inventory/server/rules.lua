@@ -27,7 +27,7 @@ end
 function Rules.place(p)
     if not p then return { kind = 'bag' } end
     if p.inside then return { kind = 'item', id = p.inside } end
-    return { kind = p.kind, id = p.id, part = p.part }
+    return { kind = p.ref and p.ref.kind == 'stash' and 'stash' or p.kind, id = p.id, part = p.part }
 end
 
 --- Why `stack` cannot go from one side to the other of session `s`, or nil.
@@ -47,15 +47,26 @@ exports('addCheck', function(fn)
     return true
 end)
 
-exports('open', function(source) Inv.open(Bag.int(source) or 0, nil) end)
+exports('open', function(source) Inv.open(Bag.int(source) or 0, nil, true) end)
 
 exports('openStash', function(source, stashId)
     if not Bag.catalogKey(stashId) then return false end
-    return Inv.open(Bag.int(source) or 0, { kind = 'any', id = stashId }) == true
+    return Inv.open(Bag.int(source) or 0, { kind = 'any', id = stashId }, true) == true
 end)
 
-exports('search', function(source, target)
-    return Search.open(Bag.int(source) or 0, Bag.int(target) or 0, true) == true
+exports('openVehicle', function(source, netId, part)
+    return Inv.open(Bag.int(source) or 0, { kind = 'vehicle', net = netId, part = part or 'trunk', only = true }, true) == true
+end)
+
+exports('addVehicleStash', function(fn)
+    local kind = type(fn)
+    if kind ~= 'function' and kind ~= 'table' then return false end
+    Trunk.lend(GetInvokingResource() or GetCurrentResourceName(), fn)
+    return true
+end)
+
+exports('search', function(source, target, forced)
+    return Search.open(Bag.int(source) or 0, Bag.int(target) or 0, forced ~= false) == true
 end)
 
 exports('close', function(source)
@@ -74,6 +85,7 @@ AddEventHandler('onResourceStop', function(name)
     for i = #checks, 1, -1 do
         if checks[i].resource == name then table.remove(checks, i) end
     end
+    Trunk.forget(name)
 end)
 
 -- One of an item's own buttons (items.lua). This only checks that the

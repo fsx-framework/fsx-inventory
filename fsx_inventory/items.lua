@@ -43,7 +43,8 @@ Config.rarities = {
 --   use       what using it looks like:
 --     anim     { dict, clip, flag } (49: upper body, looped, can move)
 --     prop     { model, bone, pos = { x, y, z }, rot = { x, y, z } }
---              held in the hand while it plays (bone 28422: the right hand)
+--              held in the hand while it plays (bone 60309: the left hand,
+--              28422: the right hand). Eating and drinking use the left
 --     duration how long it takes; the cancel key or being hurt stops it
 --     label    the progress bar's words
 --     health   health restored when it completes, capped at the maximum
@@ -59,21 +60,23 @@ local SNORT = { dict = 'anim@mp_player_intcelebrationmale@face_palm', clip = 'fa
 local MEND = { dict = 'missmic4', clip = 'michael_tux_fidget', flag = 49 }
 local DRESS = { dict = 'clothingtie', clip = 'try_tie_negative_a', flag = 49 }
 
---- What is held in the right hand, `z` metres along it.
-local function hold(model, z)
-    return model and { model = model, bone = 28422, pos = { x = 0.0, y = 0.0, z = z }, rot = { x = 0.0, y = 0.0, z = 0.0 } } or nil
+local LEFT, RIGHT = 60309, 28422
+
+--- What is held in the hand `bone`, `z` metres along it.
+local function hold(model, bone, z)
+    return model and { model = model, bone = bone, pos = { x = 0.0, y = 0.0, z = z }, rot = { x = 0.0, y = 0.0, z = 0.0 } } or nil
 end
 
-local function eat(model, ms)
-    return { anim = EAT, prop = hold(model, -0.02), duration = ms, label = 'Eating' }
+local function eat(model, ms, z)
+    return { anim = EAT, prop = hold(model, LEFT, z or -0.02), duration = ms, label = 'Eating' }
 end
 
 local function drink(model, z)
-    return { anim = DRINK, prop = hold(model, z), duration = 3500, label = 'Drinking' }
+    return { anim = DRINK, prop = hold(model, LEFT, z), duration = 3500, label = 'Drinking' }
 end
 
 local function smoke(ms, effect, seconds)
-    return { anim = SMOKE, prop = hold('prop_cs_ciggy_01', 0.0), duration = ms, label = 'Smoking', screen = effect and { effect = effect, seconds = seconds } or nil }
+    return { anim = SMOKE, prop = hold('prop_cs_ciggy_01', RIGHT, 0.0), duration = ms, label = 'Smoking', screen = effect and { effect = effect, seconds = seconds } or nil }
 end
 
 local function snort(effect, seconds)
@@ -87,12 +90,12 @@ Config.items = {
     water = {
         category = 'food', rarity = 'common', icon = 'water',
         text = 'Cold tap water in a sealed bottle.',
-        use = drink('prop_ld_flow_bottle', -0.05),
+        use = drink('prop_ld_flow_bottle', 0.05),
     },
     sprunk = {
         category = 'food', rarity = 'common', icon = 'water',
         text = 'Lemon-lime soda with a lot of sugar.',
-        use = drink('prop_ld_can_01', -0.02),
+        use = drink('prop_ld_can_01', 0.03),
     },
     bread = {
         category = 'food', rarity = 'common', icon = 'bread',
@@ -112,7 +115,7 @@ Config.items = {
     fries = {
         category = 'food', rarity = 'common', icon = 'bread',
         text = 'Salted and still warm.',
-        use = eat('prop_food_chips', 4000),
+        use = eat('prop_food_chips', 4000, -0.1),
     },
     pizza = {
         category = 'food', rarity = 'common', icon = 'bread',

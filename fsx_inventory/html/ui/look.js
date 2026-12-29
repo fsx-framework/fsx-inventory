@@ -23,7 +23,7 @@ export function fit() {
   const width = [el.bag, el.controls, el.other].reduce((sum, node) => sum + node.offsetWidth, 0) + 6 * one;
   const height = Math.max(el.bag.offsetHeight, el.other.offsetHeight) + el.toolbar.offsetHeight + el.status.offsetHeight + 1.5 * one;
   const view = { width: el.deck.clientWidth, height: el.deck.clientHeight };
-  let em = one * fitScale({ width, height }, view);
+  let em = one * fitScale({ width, height }, view, S.look['look.layout']);
   size(em);
   // Look at the boards from between them, so both turn alike.
   el.deck.style.perspectiveOrigin = `${(el.bag.offsetLeft + el.other.offsetLeft + el.other.offsetWidth) / 2}px 50%`;

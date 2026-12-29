@@ -1,8 +1,15 @@
 # Changelog
 
-## Unreleased
+## 0.2.0
 
 - The inventory closes when the player walks away from the stash, shop, trunk or person they opened. `leave.close` set to `false` keeps the bag open, `leave.distance` sets a distance of its own.
+- Scripts can open a trunk or glovebox (`openVehicle`) and give vehicles that are not registered a stash of their own (`addVehicleStash`).
+- `search(source, target, false)` searches only somebody who is down or has their hands up. The event `fsx_inventory:moved` tells that a player put an item into another slot.
+- Players who are down, in handcuffs or busy with something cannot open their bag: `shut.down`, `shut.cuffed` and `shut.busy`.
+- The HUD hides while the bag is open: `look.hideHud`. `hotbar.bottom` sets how high the hotbar sits.
+- Broken weapons are marked, and Store says why nothing moved.
+- The `side` layout keeps the character in view, and categories are easier to read on a bright background.
+- Food and drinks are held in the hand the player eats and drinks with. For your own items, use bone 60309 with those animations.
 
 ## 0.1.1
 

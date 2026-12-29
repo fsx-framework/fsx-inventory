@@ -29,6 +29,7 @@
         {"key": "look.lean", "type": "number", "default": 2, "min": 0, "max": 20, "step": 1, "integer": true, "unit": "°", "player": true, "label": "Lean back"},
         {"key": "look.backdrop", "type": "number", "default": 45, "min": 0, "max": 100, "step": 5, "integer": true, "unit": "%", "player": true, "label": "Darken the game"},
         {"key": "look.blur", "type": "boolean", "default": true, "player": true, "label": "Blur the game"},
+        {"key": "look.hideHud", "type": "boolean", "default": true, "player": true, "label": "Hide the HUD"},
         {"key": "look.accent", "type": "colour", "default": "", "auto": true, "player": true, "label": "Colour"}
       ]
     },
@@ -63,7 +64,8 @@
         {"key": "changes.enabled", "type": "boolean", "default": true, "player": true, "label": "Show items gained and lost"},
         {"key": "changes.showMs", "type": "number", "default": 2600, "min": 500, "max": 10000, "step": 100, "integer": true, "unit": "ms", "player": true, "label": "Time of those cards"},
         {"key": "hotbar.showMs", "type": "number", "default": 1600, "min": 300, "max": 10000, "step": 100, "integer": true, "unit": "ms", "player": true, "label": "Hotbar after using a slot"},
-        {"key": "hotbar.peekMs", "type": "number", "default": 3000, "min": 300, "max": 10000, "step": 100, "integer": true, "unit": "ms", "player": true, "label": "Hotbar after its key"}
+        {"key": "hotbar.peekMs", "type": "number", "default": 3000, "min": 300, "max": 10000, "step": 100, "integer": true, "unit": "ms", "player": true, "label": "Hotbar after its key"},
+        {"key": "hotbar.bottom", "type": "number", "default": 8.5, "min": 0, "max": 90, "step": 0.5, "unit": "%", "player": true, "label": "Height of the hotbar"}
       ]
     },
     {
@@ -97,6 +99,9 @@
         {"key": "search.reach", "type": "number", "default": 2, "min": 1, "max": 5, "step": 0.5, "unit": "m", "label": "Reach for a search"},
         {"key": "leave.close", "type": "boolean", "default": true, "label": "Close when the player walks away"},
         {"key": "leave.distance", "type": "number", "default": 0, "min": 0, "max": 50, "step": 0.5, "unit": "m", "label": "Leave a place this far away"},
+        {"key": "shut.down", "type": "boolean", "default": true, "label": "Bag closed while down"},
+        {"key": "shut.cuffed", "type": "boolean", "default": true, "label": "Bag closed in handcuffs"},
+        {"key": "shut.busy", "type": "boolean", "default": true, "label": "Bag closed while busy"},
         {"key": "vehicles.enabled", "type": "boolean", "default": true, "label": "Trunks and gloveboxes"},
         {"key": "vehicles.openBoot", "type": "boolean", "default": true, "label": "Lift the lid of an open trunk"}
       ]

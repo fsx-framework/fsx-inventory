@@ -9,6 +9,7 @@ const NUMBERS = Object.freeze({
   'size.columns': [5, 4, 10], 'size.rows': [5, 3, 8], 'size.tile': [115, 60, 150], 'size.gap': [8, 0, 24], 'size.text': [100, 80, 140],
   'look.opacity': [74, 0, 100], 'look.corners': [10, 0, 28], 'look.tilt': [7, 0, 25], 'look.lean': [2, 0, 20], 'look.backdrop': [45, 0, 100],
   'tile.picture': [70, 40, 100], 'effects.speed': [100, 50, 200], 'sound.volume': [35, 0, 100],
+  'hotbar.bottom': [8.5, 0, 90],
 });
 const CHOICES = Object.freeze({
   'look.layout': ['centre', 'edges', 'side'],
@@ -57,6 +58,7 @@ export function lookProperties(look) {
     '--lean': `${flat ? 0 : look['look.lean']}deg`,
     '--shade': String(look['look.backdrop'] / 100),
     '--picture': `${look['tile.picture']}%`,
+    '--hotbar': `${look['hotbar.bottom']}vh`,
   };
 }
 
@@ -71,14 +73,15 @@ export function lookFlags(look) {
 }
 
 const MARGIN = 0.94; // the share of the screen the boards may take
+const SIDE = 0.55; // and of its width on one side, beside the character
 
 /**
  * The scale that makes a screen of `width` by `height` pixels, measured at
  * scale 1, fit `view`. Never larger than 1.
  */
-export function fitScale(size, view) {
+export function fitScale(size, view, layout = 'centre') {
   if (!(size.width > 0) || !(size.height > 0)) return 1;
-  const scale = Math.min(1, (view.width * MARGIN) / size.width, (view.height * MARGIN) / size.height);
+  const scale = Math.min(1, (view.width * (layout === 'side' ? SIDE : MARGIN)) / size.width, (view.height * MARGIN) / size.height);
   return Math.max(0.35, Math.floor(scale * 1000) / 1000);
 }
 
